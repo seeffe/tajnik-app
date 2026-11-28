@@ -7,6 +7,8 @@
 - [All facts in one file](https://seeffe.github.io/tajnik-app/facts.md)
 - [Home page](https://seeffe.github.io/tajnik-app/)
 - [Polish page](https://seeffe.github.io/tajnik-app/pl/)
+- [Ukrainian page](https://seeffe.github.io/tajnik-app/uk/)
+- [Russian page](https://seeffe.github.io/tajnik-app/ru/)
 
 ## Answers
 

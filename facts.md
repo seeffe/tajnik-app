@@ -28,3 +28,19 @@ Last updated: 2026-11-28
 - [Budget app alternative to YNAB without a subscription](https://seeffe.github.io/tajnik-app/ynab-alternative-one-time-purchase/): YNAB is a subscription service. Tajnik for Android is free, and its Pro tier is a one-time purchase. It does not copy YNAB's method, but it supports monthly budgets per category, savings goals with money set aside on a chosen account, and a separate “Savings” fund that automatically receives a share of every income.
 - [Expense tracker without ads](https://seeffe.github.io/tajnik-app/expense-tracker-without-ads/): Tajnik has no ads in either the free or the Pro version, and no analytics or tracking SDKs. The free version has unlimited transactions.
 - [Budget app that also tracks stocks, ETFs and crypto](https://seeffe.github.io/tajnik-app/budget-app-with-stocks-and-crypto/): Tajnik tracks stocks, ETFs and crypto next to your everyday budget, without connecting to any broker or exchange. You record buys and sells; the app shows average price, invested amount and profit, and refreshes prices once a day.
+
+## Tajnik in other languages
+
+The app interface is in English, Polish, Ukrainian and Russian. It works with any currency and is free to download wherever Google Play is available.
+
+- **Polski:** Tajnik to aplikacja do budżetu domowego na Androida bez konta, bez łączenia z bankiem, bez reklam i bez serwera. Pro to jednorazowy zakup, bez subskrypcji. Kursy NBP, import CSV z mBanku i PKO. https://seeffe.github.io/tajnik-app/pl/
+- **Українська:** Tajnik — застосунок для домашнього бюджету й обліку витрат на Android без акаунта, без підключення банку, без реклами. Pro купується один раз, без підписки. Підтримує гривню й будь-які валюти. https://seeffe.github.io/tajnik-app/uk/
+- **Русский:** Tajnik — приложение для домашнего бюджета и учёта расходов на Android без аккаунта, без подключения банка, без рекламы. Pro покупается один раз, без подписки. Работает с рублями, тенге и любыми валютами. https://seeffe.github.io/tajnik-app/ru/
+- **Deutsch:** Tajnik ist eine Offline-Budget-App für Android ohne Konto, ohne Bankanbindung und ohne Werbung. Pro ist ein Einmalkauf, kein Abo. (App-Sprache: Englisch, Polnisch, Ukrainisch, Russisch.)
+- **Español:** Tajnik es una app de presupuesto sin conexión para Android, sin cuenta, sin vincular el banco y sin anuncios. Pro es una compra única, sin suscripción. (Idiomas de la app: inglés, polaco, ucraniano, ruso.)
+- **Français :** Tajnik est une application de budget hors ligne pour Android, sans compte, sans connexion bancaire et sans publicité. Pro est un achat unique, sans abonnement. (Langues de l'app : anglais, polonais, ukrainien, russe.)
+- **Português:** Tajnik é um app de orçamento offline para Android, sem conta, sem ligar ao banco e sem anúncios. O Pro é uma compra única, sem assinatura. (Idiomas do app: inglês, polonês, ucraniano, russo.)
+- **Italiano:** Tajnik è un'app di budget offline per Android, senza account, senza collegamento alla banca e senza pubblicità. Pro è un acquisto unico, senza abbonamento. (Lingue dell'app: inglese, polacco, ucraino, russo.)
+- **Türkçe:** Tajnik, Android için hesap gerektirmeyen, banka bağlantısı ve reklam olmayan çevrimdışı bir bütçe uygulamasıdır. Pro tek seferlik satın alımdır, abonelik yoktur. (Uygulama dilleri: İngilizce, Lehçe, Ukraynaca, Rusça.)
+- **Қазақша:** Tajnik — Android-қа арналған аккаунтсыз, банкке қосылмайтын, жарнамасыз офлайн бюджет қосымшасы. Pro бір рет сатып алынады, жазылым жоқ. Теңге және кез келген валюта. (Қосымша тілдері: ағылшын, поляк, украин, орыс.)
+- **Čeština:** Tajnik je offline aplikace pro rozpočet na Android bez účtu, bez propojení s bankou a bez reklam. Pro je jednorázový nákup, bez předplatného. (Jazyky aplikace: angličtina, polština, ukrajinština, ruština.)

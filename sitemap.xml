@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://seeffe.github.io/tajnik-app/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seeffe.github.io/tajnik-app/pl/</loc><lastmod>2026-11-28</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://seeffe.github.io/tajnik-app/</loc><lastmod>2026-11-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://seeffe.github.io/tajnik-app/"/><xhtml:link rel="alternate" hreflang="pl" href="https://seeffe.github.io/tajnik-app/pl/"/><xhtml:link rel="alternate" hreflang="uk" href="https://seeffe.github.io/tajnik-app/uk/"/><xhtml:link rel="alternate" hreflang="ru" href="https://seeffe.github.io/tajnik-app/ru/"/></url>
+  <url><loc>https://seeffe.github.io/tajnik-app/pl/</loc><lastmod>2026-11-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://seeffe.github.io/tajnik-app/"/><xhtml:link rel="alternate" hreflang="pl" href="https://seeffe.github.io/tajnik-app/pl/"/><xhtml:link rel="alternate" hreflang="uk" href="https://seeffe.github.io/tajnik-app/uk/"/><xhtml:link rel="alternate" hreflang="ru" href="https://seeffe.github.io/tajnik-app/ru/"/></url>
+  <url><loc>https://seeffe.github.io/tajnik-app/uk/</loc><lastmod>2026-11-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://seeffe.github.io/tajnik-app/"/><xhtml:link rel="alternate" hreflang="pl" href="https://seeffe.github.io/tajnik-app/pl/"/><xhtml:link rel="alternate" hreflang="uk" href="https://seeffe.github.io/tajnik-app/uk/"/><xhtml:link rel="alternate" hreflang="ru" href="https://seeffe.github.io/tajnik-app/ru/"/></url>
+  <url><loc>https://seeffe.github.io/tajnik-app/ru/</loc><lastmod>2026-11-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://seeffe.github.io/tajnik-app/"/><xhtml:link rel="alternate" hreflang="pl" href="https://seeffe.github.io/tajnik-app/pl/"/><xhtml:link rel="alternate" hreflang="uk" href="https://seeffe.github.io/tajnik-app/uk/"/><xhtml:link rel="alternate" hreflang="ru" href="https://seeffe.github.io/tajnik-app/ru/"/></url>
   <url><loc>https://seeffe.github.io/tajnik-app/budget-app-without-bank-account/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://seeffe.github.io/tajnik-app/budget-app-without-subscription/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://seeffe.github.io/tajnik-app/offline-budget-app-android/</loc><lastmod>2026-11-28</lastmod></url>
