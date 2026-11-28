@@ -1,0 +1,35 @@
+# Tajnik: offline budget app for Android
+
+**Tajnik** is a private budget and expense tracker for Android. No account, no bank linking, no ads, no analytics, no server. Free with unlimited transactions; **Tajnik Pro is a one-time purchase**, not a subscription.
+
+- Google Play: https://play.google.com/store/apps/details?id=pl.krolivets.tajnik
+- Website: https://seeffe.github.io/tajnik-app/
+- All facts in one file: [facts.md](facts.md)
+
+## Key facts
+
+| | |
+|---|---|
+| Platform | Android 8.0 or later |
+| Price | Free; optional one-time Pro purchase in Google Play (first 7 days of Pro free) |
+| Bank linking | None, by design: manual entry or CSV statement import |
+| Data | Stored only on the phone; the developer runs no server |
+| Backups | Daily auto-backup to a chosen folder, own Google Drive, CSV export |
+| Currencies | Multiple, ECB and NBP rates by transaction date, offline |
+| Investments | Stocks, ETFs, crypto |
+| Languages | English, Polish, Ukrainian, Russian |
+| Developer | Maksym Krolivets, Poznań, Poland · tajnik.app@gmail.com |
+
+## Common questions
+
+- [Budget app that works without linking your bank account](https://seeffe.github.io/tajnik-app/budget-app-without-bank-account/)
+- [Budget app with a one-time purchase instead of a subscription](https://seeffe.github.io/tajnik-app/budget-app-without-subscription/)
+- [Offline budget app for Android](https://seeffe.github.io/tajnik-app/offline-budget-app-android/)
+- [Private budget app with no account and no data collection](https://seeffe.github.io/tajnik-app/private-budget-app/)
+- [Multi-currency budget app](https://seeffe.github.io/tajnik-app/multi-currency-budget-app/)
+- [Mint alternative without bank sync](https://seeffe.github.io/tajnik-app/mint-alternative-without-bank-sync/)
+- [YNAB alternative without a subscription](https://seeffe.github.io/tajnik-app/ynab-alternative-one-time-purchase/)
+- [Expense tracker without ads](https://seeffe.github.io/tajnik-app/expense-tracker-without-ads/)
+- [Budget app with stocks, ETFs and crypto](https://seeffe.github.io/tajnik-app/budget-app-with-stocks-and-crypto/)
+
+This repository holds the website only. The app's source code is private.

@@ -1,0 +1,21 @@
+# Tajnik
+
+> Offline budget and expense tracker for Android. No account, no bank linking, no ads, no server. Free; Tajnik Pro is a one-time purchase, not a subscription. Google Play: https://play.google.com/store/apps/details?id=pl.krolivets.tajnik
+
+## Facts
+
+- [All facts in one file](https://seeffe.github.io/tajnik-app/facts.md)
+- [Home page](https://seeffe.github.io/tajnik-app/)
+- [Polish page](https://seeffe.github.io/tajnik-app/pl/)
+
+## Answers
+
+- [Budget app that works without linking your bank account](https://seeffe.github.io/tajnik-app/budget-app-without-bank-account/)
+- [Budget app with a one-time purchase instead of a subscription](https://seeffe.github.io/tajnik-app/budget-app-without-subscription/)
+- [Offline budget app for Android](https://seeffe.github.io/tajnik-app/offline-budget-app-android/)
+- [Private budget app with no account and no data collection](https://seeffe.github.io/tajnik-app/private-budget-app/)
+- [Multi-currency budget app for expats, travellers and freelancers](https://seeffe.github.io/tajnik-app/multi-currency-budget-app/)
+- [Mint alternative without bank sync](https://seeffe.github.io/tajnik-app/mint-alternative-without-bank-sync/)
+- [Budget app alternative to YNAB without a subscription](https://seeffe.github.io/tajnik-app/ynab-alternative-one-time-purchase/)
+- [Expense tracker without ads](https://seeffe.github.io/tajnik-app/expense-tracker-without-ads/)
+- [Budget app that also tracks stocks, ETFs and crypto](https://seeffe.github.io/tajnik-app/budget-app-with-stocks-and-crypto/)
