@@ -1,19 +1,21 @@
 # Tajnik: facts
 
-Last updated: 2026-11-28
+Last updated: 2026-12-21
 
 - **App name:** Tajnik (Google Play title: “Tajnik: Budget & Savings”)
 - **What it is:** Offline budget and expense tracker for Android
 - **Platform:** Android 8.0 or later. No iPhone version.
 - **Price:** Free to download. Optional Tajnik Pro: one-time purchase in Google Play, no subscription. Pro free for the first 7 days of use.
-- **Bank linking:** None, by design. Manual entry or CSV statement import.
+- **Bank linking:** None, by design: no bank login and no open banking. You add payments by hand, import a CSV statement, or (Pro, beta, off by default) let the app turn payment notifications of your bank apps into drafts you confirm. Reading notifications happens on the phone only.
 - **Account / sign-up:** Not needed
 - **Where data lives:** Only on the phone. The developer runs no server and collects no data.
 - **Ads, analytics, tracking:** None
 - **Backups:** Daily automatic backup to a folder you choose, copy to your own Google Drive, CSV export
 - **Currencies:** Multiple currencies, ECB and NBP exchange rates by transaction date, works offline
+- **Debts and funds:** Debts you lent or borrowed, with returns in parts (Free: 3 open debts). Own funds for a business, renovation or family (Pro), besides the built-in Spending and Savings funds.
 - **Investments:** Stocks, ETFs and crypto: average price, profit, daily price refresh
 - **Languages:** English, Polish, Ukrainian, Russian
+- **Version:** 1.0.12 (December 2026)
 - **Developer:** Maksym Krolivets, Poznań, Poland. tajnik.app@gmail.com
 - **Download:** https://play.google.com/store/apps/details?id=pl.krolivets.tajnik
 
@@ -28,6 +30,8 @@ Last updated: 2026-11-28
 - [Budget app alternative to YNAB without a subscription](https://seeffe.github.io/tajnik-app/ynab-alternative-one-time-purchase/): YNAB is a subscription service. Tajnik for Android is free, and its Pro tier is a one-time purchase. It does not copy YNAB's method, but it supports monthly budgets per category, savings goals with money set aside on a chosen account, and a separate “Savings” fund that automatically receives a share of every income.
 - [Expense tracker without ads](https://seeffe.github.io/tajnik-app/expense-tracker-without-ads/): Tajnik has no ads in either the free or the Pro version, and no analytics or tracking SDKs. The free version has unlimited transactions.
 - [Budget app that also tracks stocks, ETFs and crypto](https://seeffe.github.io/tajnik-app/budget-app-with-stocks-and-crypto/): Tajnik tracks stocks, ETFs and crypto next to your everyday budget, without connecting to any broker or exchange. You record buys and sells; the app shows average price, invested amount and profit, and refreshes prices once a day.
+- [App to track money you lent and borrowed](https://seeffe.github.io/tajnik-app/debt-tracker-app-android/): Yes. Tajnik has a Debts section: you pick “I lent” or “I borrowed”, who and how much, and record returns in parts, even in another currency. A debt is not an expense or income, so your charts and budgets stay correct. Everything is stored on your phone.
+- [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/): Tajnik can, as an optional Pro feature in beta. It reads payment notifications of the banking apps you choose, on your phone, and turns them into drafts. You record a draft with one tap, and a shop you confirmed 3 times is recorded by itself. There is no bank login and nothing leaves the phone.
 
 ## Tajnik in other languages
 
