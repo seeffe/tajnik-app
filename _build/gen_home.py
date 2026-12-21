@@ -1,14 +1,18 @@
 """Builds the 4 home pages (en at root, pl/uk/ru in subfolders) from one template.
 Run: python3 _build/gen_home.py  (from repo root)"""
 import json, os, html
+from home_intl import T_INTL
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://seeffe.github.io/tajnik-app/'
 PLAY = 'https://play.google.com/store/apps/details?id=pl.krolivets.tajnik'
-V = '5'  # bump to bust browser cache of style.css
-LANGS = ['en', 'pl', 'uk', 'ru']
-LANG_LABEL = {'en': 'EN', 'pl': 'PL', 'uk': 'UA', 'ru': 'RU'}
-OG_LOCALE = {'en': 'en_US', 'pl': 'pl_PL', 'uk': 'uk_UA', 'ru': 'ru_RU'}
+V = '6'  # bump to bust browser cache of style.css
+LANGS = ['en', 'pl', 'uk', 'ru', 'de', 'es', 'pt-br']
+HREFLANG = {l: 'pt-BR' if l == 'pt-br' else l for l in LANGS}
+# Own screenshots and share image exist only for these; the others use the English ones until theirs are made.
+SHOTS = {l for l in LANGS if l == 'en' or os.path.isdir(os.path.join(ROOT, 'img', l))}
+LANG_LABEL = {'en': 'EN', 'pl': 'PL', 'uk': 'UA', 'ru': 'RU', 'de': 'DE', 'es': 'ES', 'pt-br': 'PT'}
+OG_LOCALE = {'en': 'en_US', 'pl': 'pl_PL', 'uk': 'uk_UA', 'ru': 'ru_RU', 'de': 'de_DE', 'es': 'es_ES', 'pt-br': 'pt_BR'}
 ANSWERS = [
     ('budget-app-without-bank-account', 'Budget app that works without linking your bank account'),
     ('budget-app-without-subscription', 'Budget app with a one-time purchase instead of a subscription'),
@@ -30,7 +34,7 @@ T = {
  h1='A budget app that keeps your money <em>to yourself</em>',
  lead='Tajnik is an offline budget and expense tracker for Android. No account, no bank login, no ads, no subscription. Everything stays on your phone.',
  pills=['No bank linking', 'No sign-up', 'No server', 'Pay once for Pro'],
- cta='Get it on Google Play', note='Free · Android 8.0+ · English, Polski, Українська, Русский',
+ cta='Get it on Google Play', note='Free · Android 8.0+ · English, Deutsch, Español, Português and 3 more languages',
  why_h='Why no bank sync?',
  why=[('Your data stays yours', 'No account and no server. Nothing to leak, nothing to sell, nothing that breaks when a bank connector stops working.'),
       ('A purchase you keep', 'Pro is bought once in Google Play. No monthly fee. If Pro ever goes away, every record you made stays visible and exportable.'),
@@ -39,7 +43,7 @@ T = {
  feat=[('Everyday budget', ['Income and expenses with categories, tags and notes', 'Monthly budgets and savings goals', 'Recurring payments with reminders', 'Templates, split purchases, calculator in the amount field', 'Debts: who owes you and whom you owe, with partial returns']),
        ('Savings and investing', ['Two funds, Spending and Savings: a share of every income is set aside automatically', 'Stocks, ETFs and crypto: average price and profit', 'Savings calculator with inflation and tax', 'Your own funds for a business, renovation or family (Pro)']),
        ('Many currencies', ['Accounts in any currency', 'ECB and NBP exchange rates on the day of the transaction', 'Works offline; rates refresh once a day']),
-       ('Safety', ['Daily automatic backup to a folder you choose', 'Copy to your own Google Drive, CSV export, restore from file', 'PIN or fingerprint lock']),
+       ('Safety', ['Daily automatic backup to a folder you choose', 'Copy to your own Google Drive, CSV export, restore from file', 'If the data fails to open, the app offers to restore a backup and keeps the old file', 'PIN or fingerprint lock']),
        ('Insight and comfort', ['Charts and period comparison', 'Spending forecast for the month, month summary, PDF report', 'Home screen widgets, light, dark and AMOLED themes', 'CSV statement import from mBank, PKO, ING, Millennium, Revolut and others']),
        ('Payments from bank notifications (Pro, beta)', ['Off until you switch it on in Settings', 'Reads payment notifications of the bank apps you choose, on the phone only', 'A payment waits in “Sort”: one tap to record; a known shop records itself after 3 confirmations', 'No bank login, nothing is sent anywhere'])],
  shots_h='Screens', shots_alt=['Home screen with balances', 'Adding an expense', 'List of transactions', 'Budgets, goals and recurring payments', 'Spending charts'],
@@ -58,7 +62,7 @@ T = {
       ('Where is my data stored?', 'Only on your phone. I have no server and collect no data. You choose where backups go: a folder on the phone or your own Google Drive. If Android backup is turned on, Android may keep an encrypted copy in your own Google account; I have no access to it.'),
       ('Does it work offline?', 'Yes. The internet is only used to refresh exchange rates and prices once a day.'),
       ('Is it an alternative to Mint, YNAB or other subscription budget apps?', 'If you want a simple manual budget without a bank connection and without a monthly fee, yes. If you need automatic bank sync, Tajnik is not that app, on purpose; the optional notification import is a helper that saves drafts for you to confirm.'),
-      ('In which countries is Tajnik available?', 'Worldwide on Google Play. The app is in English, Polish, Ukrainian and Russian and works with any currency.'),
+      ('In which countries is Tajnik available?', 'Worldwide on Google Play. The app is in English, Polish, Ukrainian, Russian, German, Spanish and Portuguese (Brazil) and works with any currency.'),
       ('Is there an iPhone version?', 'Not yet. Tajnik runs on Android 8.0 and later.'),
       ('Who makes it?', 'I\'m Maksym, a maintenance mechanic and automation student in Poznań, Poland. I build Tajnik in my free time. Write to me at tajnik.app@gmail.com, I read everything.')],
  ans_h='Looking for something specific?', ans_note='', facts_link='All facts about Tajnik in one file',
@@ -69,7 +73,7 @@ T = {
  h1='Budżet domowy, który <em>zostaje u Ciebie</em>',
  lead='Tajnik to prosta aplikacja do budżetu domowego na Androida. Bez konta, bez logowania do banku, bez reklam, bez subskrypcji. Wszystko zostaje w telefonie.',
  pills=['Bez łączenia z bankiem', 'Bez rejestracji', 'Bez serwera', 'Pro kupujesz raz'],
- cta='Pobierz z Google Play', note='Za darmo · Android 8.0+ · polski, English, українська, русский',
+ cta='Pobierz z Google Play', note='Za darmo · Android 8.0+ · polski, English, Deutsch i 4 inne języki',
  why_h='Dlaczego bez łączenia z bankiem?',
  why=[('Twoje dane zostają u Ciebie', 'Nie ma konta ani serwera. Nie ma czego wykraść ani sprzedać, nic się nie psuje, gdy bank zmieni API.'),
       ('Zakup, który zostaje', 'Pro kupujesz raz w Google Play, bez opłat co miesiąc. Jeśli kiedyś stracisz Pro, wszystkie dane zostają widoczne i do eksportu.'),
@@ -78,7 +82,7 @@ T = {
  feat=[('Budżet na co dzień', ['Przychody i wydatki z kategoriami, tagami i notatkami', 'Budżety na miesiąc i cele oszczędnościowe', 'Płatności cykliczne z przypomnieniem', 'Szablony, podział zakupu, kalkulator w polu kwoty', 'Długi: kto jest Ci winien i komu Ty, zwroty w częściach']),
        ('Oszczędzanie i inwestycje', ['Dwa fundusze, „Ogólny” i „Odłożone”: część każdego przychodu odkładasz automatycznie', 'Akcje, ETF-y i krypto: średnia cena i zysk', 'Kalkulator oszczędności z inflacją i podatkiem', 'Własne fundusze na firmę, remont czy rodzinę (Pro)']),
        ('Wiele walut', ['Konta w dowolnej walucie', 'Kursy NBP i EBC z dnia operacji', 'Działa offline, kursy odświeżają się raz dziennie']),
-       ('Bezpieczeństwo', ['Codzienna automatyczna kopia do wybranego folderu', 'Kopia na własny Dysk Google, eksport CSV, przywracanie z pliku', 'PIN lub odcisk palca']),
+       ('Bezpieczeństwo', ['Codzienna automatyczna kopia do wybranego folderu', 'Kopia na własny Dysk Google, eksport CSV, przywracanie z pliku', 'Gdy dane się nie otworzą, aplikacja proponuje przywrócenie z kopii i nie usuwa starego pliku', 'PIN lub odcisk palca']),
        ('Analiza i wygoda', ['Wykresy i porównanie okresów', 'Prognoza wydatków na miesiąc, podsumowanie miesiąca, raport PDF', 'Widżety, motyw jasny, ciemny i AMOLED', 'Import wyciągu CSV z mBanku, PKO, ING, Millennium, Revoluta i innych']),
        ('Płatności z powiadomień banku (Pro, beta)', ['Wyłączone, dopóki nie włączysz w Ustawieniach', 'Czyta powiadomienia o płatnościach z wybranych aplikacji banków, tylko w telefonie', 'Płatność czeka w „Przypisz”: jedno dotknięcie i zapisana; znany sklep zapisuje się sam po 3 potwierdzeniach', 'Bez logowania do banku, nic nie jest wysyłane'])],
  shots_h='Ekrany', shots_alt=['Ekran główny z saldami', 'Dodawanie wydatku', 'Lista operacji', 'Budżety, cele i płatności cykliczne', 'Wykresy wydatków'],
@@ -107,7 +111,7 @@ T = {
  h1='Домашній бюджет, який <em>залишається у тебе</em>',
  lead='Tajnik — офлайн-облік бюджету й витрат для Android. Без акаунта, без входу в банк, без реклами, без підписки. Усе зберігається тільки в телефоні.',
  pills=['Без підключення банку', 'Без реєстрації', 'Без сервера', 'Pro один раз і назавжди'],
- cta='Завантажити з Google Play', note='Безкоштовно · Android 8.0+ · українська, English, polski, русский',
+ cta='Завантажити з Google Play', note='Безкоштовно · Android 8.0+ · українська, English, polski та ще 4 мови',
  why_h='Чому без підключення банку?',
  why=[('Твої дані залишаються в тебе', 'Немає акаунта й сервера. Нічого не вкрадуть і не продадуть, нічого не зламається, коли банк змінить API.'),
       ('Покупка, яка залишається', 'Pro купується один раз у Google Play, без щомісячної оплати. Якщо Pro колись зникне, усі записи залишаться видимими й доступними для експорту.'),
@@ -116,7 +120,7 @@ T = {
  feat=[('Бюджет на щодень', ['Доходи й витрати з категоріями, мітками та нотатками', 'Бюджети на місяць і цілі заощаджень', 'Регулярні платежі з нагадуванням', 'Шаблони, розподіл покупки, калькулятор у полі суми', 'Борги: хто винен тобі і кому винен ти, повернення частинами']),
        ('Заощадження та інвестиції', ['Два фонди, «Загальний» і «Відкладені»: частина кожного доходу відкладається автоматично', 'Акції, ETF і крипта: середня ціна й прибуток', 'Калькулятор заощаджень з інфляцією та податком', 'Власні фонди на бізнес, ремонт чи сім’ю (Pro)']),
        ('Багато валют', ['Рахунки в будь-якій валюті, зокрема гривні', 'Курси ЄЦБ і НБП на день операції', 'Працює офлайн, курси оновлюються раз на день']),
-       ('Безпека', ['Щоденна автоматична копія в обрану папку', 'Копія на свій Google Диск, експорт CSV, відновлення з файлу', 'PIN-код або відбиток пальця']),
+       ('Безпека', ['Щоденна автоматична копія в обрану папку', 'Копія на свій Google Диск, експорт CSV, відновлення з файлу', 'Якщо дані не відкрилися, застосунок пропонує відновити їх з копії, а старий файл не видаляє', 'PIN-код або відбиток пальця']),
        ('Аналітика і зручність', ['Графіки й порівняння періодів', 'Прогноз витрат на місяць, підсумок місяця, PDF-звіт', 'Віджети, світла, темна й AMOLED теми', 'Імпорт виписки CSV з mBank, PKO, ING, Millennium, Revolut та інших']),
        ('Оплати зі сповіщень банку (Pro, бета)', ['Вимкнено, доки не ввімкнеш у Налаштуваннях', 'Читає сповіщення про оплати з обраних застосунків банків, лише в телефоні', 'Оплата чекає в «Розібрати»: один натиск і записано; знайомий магазин записується сам після 3 підтверджень', 'Без входу в банк, нічого не надсилається'])],
  shots_h='Екрани', shots_alt=['Головний екран із залишками', 'Додавання витрати', 'Список операцій', 'Бюджети, цілі й регулярні платежі', 'Графіки витрат'],
@@ -145,7 +149,7 @@ T = {
  h1='Домашний бюджет, который <em>остаётся у тебя</em>',
  lead='Tajnik — офлайн-учёт бюджета и расходов для Android. Без аккаунта, без входа в банк, без рекламы, без подписки. Всё хранится только в телефоне.',
  pills=['Без подключения банка', 'Без регистрации', 'Без сервера', 'Pro один раз и навсегда'],
- cta='Скачать в Google Play', note='Бесплатно · Android 8.0+ · русский, English, polski, українська',
+ cta='Скачать в Google Play', note='Бесплатно · Android 8.0+ · русский, English, polski и ещё 4 языка',
  why_h='Почему без подключения банка?',
  why=[('Твои данные остаются у тебя', 'Нет аккаунта и сервера. Нечего украсть и продать, ничего не ломается, когда банк меняет API.'),
       ('Покупка, которая остаётся', 'Pro покупается один раз в Google Play, без ежемесячной оплаты. Если Pro когда-нибудь пропадёт, все записи останутся видны и доступны для экспорта.'),
@@ -154,7 +158,7 @@ T = {
  feat=[('Бюджет на каждый день', ['Доходы и расходы с категориями, метками и заметками', 'Бюджеты на месяц и цели накоплений', 'Регулярные платежи с напоминанием', 'Шаблоны, разделение покупки, калькулятор в поле суммы', 'Долги: кто должен тебе и кому должен ты, возвраты частями']),
        ('Накопления и инвестиции', ['Два фонда, «Общий» и «Отложенные»: часть каждого дохода откладывается автоматически', 'Акции, ETF и крипта: средняя цена и прибыль', 'Калькулятор накоплений с инфляцией и налогом', 'Свои фонды на бизнес, ремонт или семью (Pro)']),
        ('Много валют', ['Счета в любой валюте: рубли, тенге, доллары, евро и другие', 'Курсы ЕЦБ и NBP на день операции', 'Работает офлайн, курсы обновляются раз в день']),
-       ('Безопасность', ['Ежедневная автоматическая копия в выбранную папку', 'Копия на свой Google Диск, экспорт CSV, восстановление из файла', 'PIN-код или отпечаток пальца']),
+       ('Безопасность', ['Ежедневная автоматическая копия в выбранную папку', 'Копия на свой Google Диск, экспорт CSV, восстановление из файла', 'Если данные не открылись, приложение предлагает вернуть их из копии, а старый файл не удаляет', 'PIN-код или отпечаток пальца']),
        ('Аналитика и удобство', ['Графики и сравнение периодов', 'Прогноз расходов на месяц, итоги месяца, PDF-отчёт', 'Виджеты, светлая, тёмная и AMOLED темы', 'Импорт выписки CSV из mBank, PKO, ING, Millennium, Revolut и других']),
        ('Оплаты из уведомлений банка (Pro, бета)', ['Выключено, пока не включишь в Настройках', 'Читает уведомления об оплатах из выбранных приложений банков, только в телефоне', 'Оплата ждёт в «Разобрать»: одно нажатие и записано; знакомый магазин пишется сам после 3 подтверждений', 'Без входа в банк, ничего не отправляется'])],
  shots_h='Экраны', shots_alt=['Главный экран с остатками', 'Добавление расхода', 'Список операций', 'Бюджеты, цели и регулярные платежи', 'Графики расходов'],
@@ -179,35 +183,39 @@ T = {
  try_h='Попробуй', privacy='Политика конфиденциальности', lang_nav='Язык'),
 }
 
+T.update(T_INTL)
+
 def url(lang):
     return BASE if lang == 'en' else BASE + lang + '/'
 
 def build(lang):
     t = T[lang]
     up = '' if lang == 'en' else '../'
-    img = up + 'img/' + ('' if lang == 'en' else lang + '/')
+    shot_dir = lang + '/' if lang != 'en' and lang in SHOTS else ''
+    img = up + 'img/' + shot_dir
     ogimg = BASE + 'img/og-' + lang + '.jpg'
-    play = lambda c: PLAY + '&amp;hl=' + lang + '&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3D' + c + '_' + lang
-    alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{url(l)}">\n' for l in LANGS)
+    assert os.path.exists(os.path.join(ROOT, 'img', 'og-' + lang + '.jpg')), 'no share image for ' + lang
+    play = lambda c: PLAY + '&amp;hl=' + HREFLANG[lang] + '&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3D' + c + '_' + lang
+    alts = ''.join(f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{url(l)}">\n' for l in LANGS)
     alts += f'<link rel="alternate" hreflang="x-default" href="{BASE}">\n'
     ogalt = ''.join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">\n' for l in LANGS if l != lang)
-    nav = ''.join(f'<a href="{up}{"" if l=="en" else l+"/"}" hreflang="{l}"' + (' aria-current="page"' if l == lang else '') + f'>{LANG_LABEL[l]}</a>' for l in LANGS)
+    nav = ''.join(f'<a href="{up}{"" if l=="en" else l+"/"}" hreflang="{HREFLANG[l]}"' + (' aria-current="page"' if l == lang else '') + f'>{LANG_LABEL[l]}</a>' for l in LANGS)
     app = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Tajnik",
-           "alternateName": ["Tajnik: Budget & Savings", "Tajnik — budżet i oszczędności", "Tajnik — бюджет і заощадження", "Tajnik — бюджет и накопления", "Тайник"],
-           "description": html.unescape(t['desc']), "inLanguage": lang,
-           "availableLanguage": ["en", "pl", "uk", "ru"],
+           "alternateName": ["Tajnik: Budget & Savings", "Tajnik — budżet i oszczędności", "Tajnik — бюджет і заощадження", "Tajnik — бюджет и накопления", "Тайник", "Tajnik – Budget & Sparen", "Tajnik: presupuesto y ahorro", "Tajnik: orçamento e poupança"],
+           "description": html.unescape(t['desc']), "inLanguage": HREFLANG[lang],
+           "availableLanguage": [HREFLANG[l] for l in LANGS],
            "countriesSupported": "Worldwide, wherever Google Play is available",
            "operatingSystem": "Android 8.0 or later", "applicationCategory": "FinanceApplication",
            "applicationSubCategory": "Budget planner, expense tracker, personal finance",
            "keywords": "budget app, expense tracker, offline budget, no bank linking, no subscription, one-time purchase, private, multi-currency, budżet domowy, бюджет, учёт расходов, облік витрат",
            "url": url(lang), "downloadUrl": PLAY, "installUrl": PLAY, "image": BASE + "img/icon-512.png",
-           "screenshot": [BASE + 'img/' + ('' if lang == 'en' else lang + '/') + n + '.webp' for n in ['1-home', '5-expense', '2-operations', '3-plans', '4-charts']],
-           "softwareVersion": "1.0.12",
+           "screenshot": [BASE + 'img/' + shot_dir + n + '.webp' for n in ['1-home', '5-expense', '2-operations', '3-plans', '4-charts']],
+           "softwareVersion": "1.0.13",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download; optional one-time Pro purchase"},
            "author": {"@type": "Person", "name": "Maksym Krolivets", "address": {"@type": "PostalAddress", "addressLocality": "Poznań", "addressCountry": "PL"}},
            "publisher": {"@type": "Person", "name": "Maksym Krolivets", "email": "tajnik.app@gmail.com"},
            "sameAs": ["https://github.com/seeffe/tajnik-app", PLAY]}
-    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang,
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": HREFLANG[lang],
               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t['faq']]}
     why = ''.join(f'<div class="card"><h3>{h}</h3><p>{p}</p></div>' for h, p in t['why'])
     feat = ''.join(f'<div class="card"><h3>{h}</h3><ul>' + ''.join(f'<li>{li}</li>' for li in items) + '</ul></div>' for h, items in t['feat'])
@@ -219,7 +227,7 @@ def build(lang):
     faq = ''.join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a.replace("tajnik.app@gmail.com", "<a href=\"mailto:tajnik.app@gmail.com\">tajnik.app@gmail.com</a>")}</p></details>' for i, (q, a) in enumerate(t['faq']))
     ans = ''.join(f'<li><a href="{up}{s}/" hreflang="en">{title}</a></li>' for s, title in ANSWERS)
     return f'''<!doctype html>
-<html lang="{lang}">
+<html lang="{HREFLANG[lang]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

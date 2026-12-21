@@ -5,13 +5,13 @@ OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://seeffe.github.io/tajnik-app/'
 PLAY = 'https://play.google.com/store/apps/details?id=pl.krolivets.tajnik'
 UPDATED = '2026-12-21'
-V = '5'  # same cache-busting number as gen_home.py
+V = '6'  # same cache-busting number as gen_home.py
 
 def play(c):
     return PLAY + '&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3D' + c
 
 FACTS_EN = [
-    ('App name', 'Tajnik (Google Play title: “Tajnik: Budget &amp; Savings”)'),
+    ('App name', 'Tajnik (Google Play title: “Tajnik: Offline Budget Tracker”)'),
     ('What it is', 'Offline budget and expense tracker for Android'),
     ('Platform', 'Android 8.0 or later. No iPhone version.'),
     ('Price', 'Free to download. Optional Tajnik Pro: one-time purchase in Google Play, no subscription. Pro free for the first 7 days of use.'),
@@ -19,12 +19,12 @@ FACTS_EN = [
     ('Account / sign-up', 'Not needed'),
     ('Where data lives', 'Only on the phone. The developer runs no server and collects no data.'),
     ('Ads, analytics, tracking', 'None'),
-    ('Backups', 'Daily automatic backup to a folder you choose, copy to your own Google Drive, CSV export'),
+    ('Backups', 'Daily automatic backup to a folder you choose, copy to your own Google Drive, CSV export. If the data fails to open, the app offers to restore a backup and keeps the old file.'),
     ('Currencies', 'Multiple currencies, ECB and NBP exchange rates by transaction date, works offline'),
     ('Debts and funds', 'Debts you lent or borrowed, with returns in parts (Free: 3 open debts). Own funds for a business, renovation or family (Pro), besides the built-in Spending and Savings funds.'),
     ('Investments', 'Stocks, ETFs and crypto: average price, profit, daily price refresh'),
-    ('Languages', 'English, Polish, Ukrainian, Russian'),
-    ('Version', '1.0.12 (December 2026)'),
+    ('Languages', 'English, Polish, Ukrainian, Russian, German, Spanish, Portuguese (Brazil)'),
+    ('Version', '1.0.13 (December 2026)'),
     ('Developer', 'Maksym Krolivets, Poznań, Poland. tajnik.app@gmail.com'),
     ('Download', f'<a href="{PLAY}">{PLAY}</a>'),
 ]
@@ -104,7 +104,7 @@ PAGES = [
   title='Track expenses from bank notifications without linking your bank',
   q='Can an app record my card payments from bank notifications without connecting to my bank?',
   answer='<strong>Tajnik</strong> can, as an optional Pro feature in beta. It reads payment notifications of the banking apps you choose, on your phone, and turns them into drafts. You record a draft with one tap, and a shop you confirmed 3 times is recorded by itself. There is no bank login and nothing leaves the phone.',
-  body=[('How it works','<ul><li>Off by default. You turn it on in Settings, read what Tajnik will read, then grant notification access in Android yourself.</li><li>Only apps from the bank list are read, and each can be switched off. Notifications of other apps are not stored.</li><li>Payments, refunds, cash withdrawals and transfers wait in “Sort” with ready buttons. Tick “Always like this” to teach Tajnik a shop.</li><li>If a bank and Google Wallet or Samsung Wallet both notify about one payment, it is recorded once.</li></ul>'),
+  body=[('How it works','<ul><li>Off by default. You turn it on in Settings, read what Tajnik will read, then grant notification access in Android yourself.</li><li>Only apps from the bank list are read, and each can be switched off. Notifications of other apps are not stored.</li><li>Payments, refunds, cash withdrawals and transfers wait in “Sort” with ready buttons. A BLIK withdrawal at a PKO cash machine is one entry, not two. Tick “Always like this” to teach Tajnik a shop.</li><li>If a bank and Google Wallet or Samsung Wallet both notify about one payment, it is recorded once.</li></ul>'),
         ('Banks','Tajnik can read more than 60 banking and wallet apps from Poland, Ukraine, other European countries, the UK, the US and Canada. Notifications of mBank, PKO, Pekao, Erste (Santander), Privat24, monobank and NovaPay are checked against real examples. A bank that is read wrongly can be reported from the app.')],
   notfor='It is a beta. Notifications you swipe away cannot be recovered, a phone with aggressive battery saving may kill the listener, and a bank that words its notifications in an unusual way may be read wrongly. Check the drafts the first times.'),
 ]
@@ -160,7 +160,7 @@ def page(p):
 {notfor}
 <h2>Tajnik at a glance</h2>
 {facts_table(FACTS_EN)}
-<p class="note">Last updated {UPDATED} for Tajnik 1.0.12. Facts on this page are maintained by the developer.</p>
+<p class="note">Last updated {UPDATED} for Tajnik 1.0.13. Facts on this page are maintained by the developer.</p>
 <h2>Related questions</h2>
 <ul>{others}</ul>
 </article>
@@ -179,11 +179,11 @@ for p in PAGES:
 LANG_FACTS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'facts_languages.md')).read()
 facts_md = '# Tajnik: facts\n\nLast updated: ' + UPDATED + '\n\n' + '\n'.join(f'- **{k}:** {strip(v)}' for k, v in FACTS_EN) + '\n\n## Questions this app answers\n\n' + '\n'.join(f'- [{p["title"]}]({BASE}{p["slug"]}/): {strip(p["answer"])}' for p in PAGES) + '\n\n' + LANG_FACTS
 open(os.path.join(OUT, 'facts.md'), 'w').write(facts_md)
-llms = '# Tajnik\n\n> Offline budget and expense tracker for Android. No account, no bank linking, no ads, no server. Free; Tajnik Pro is a one-time purchase, not a subscription. Google Play: ' + PLAY + '\n\n## Facts\n\n- [All facts in one file](' + BASE + 'facts.md)\n- [Home page](' + BASE + ')\n- [Polish page](' + BASE + 'pl/)\n- [Ukrainian page](' + BASE + 'uk/)\n- [Russian page](' + BASE + 'ru/)\n\n## Answers\n\n' + '\n'.join(f'- [{p["title"]}]({BASE}{p["slug"]}/)' for p in PAGES) + '\n'
+llms = '# Tajnik\n\n> Offline budget and expense tracker for Android. No account, no bank linking, no ads, no server. Free; Tajnik Pro is a one-time purchase, not a subscription. Google Play: ' + PLAY + '\n\n## Facts\n\n- [All facts in one file](' + BASE + 'facts.md)\n- [Home page](' + BASE + ')\n- [Polish page](' + BASE + 'pl/)\n- [Ukrainian page](' + BASE + 'uk/)\n- [Russian page](' + BASE + 'ru/)\n- [German page](' + BASE + 'de/)\n- [Spanish page](' + BASE + 'es/)\n- [Brazilian Portuguese page](' + BASE + 'pt-br/)\n\n## Answers\n\n' + '\n'.join(f'- [{p["title"]}]({BASE}{p["slug"]}/)' for p in PAGES) + '\n'
 open(os.path.join(OUT, 'llms.txt'), 'w').write(llms)
 
-alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{"" if l == "en" else l + "/"}"/>' for l in ['en', 'pl', 'uk', 'ru'])
-urls = [(BASE, alts)] + [(BASE + l + '/', alts) for l in ['pl', 'uk', 'ru']] + [(BASE + p['slug'] + '/', '') for p in PAGES] + [(BASE + 'facts.md', '')]
+alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{'pt-BR' if l == 'pt-br' else l}" href="{BASE}{"" if l == "en" else l + "/"}"/>' for l in ['en', 'pl', 'uk', 'ru', 'de', 'es', 'pt-br'])
+urls = [(BASE, alts)] + [(BASE + l + '/', alts) for l in ['pl', 'uk', 'ru', 'de', 'es', 'pt-br']] + [(BASE + p['slug'] + '/', '') for p in PAGES] + [(BASE + 'facts.md', '')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{UPDATED}</lastmod>{a}</url>\n' for u, a in urls) + '</urlset>\n'
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write(sm)
 print(len(urls), 'urls')
