@@ -12,8 +12,9 @@
 |---|---|
 | Platform | Android 8.0 or later |
 | Price | Free; optional one-time Pro purchase in Google Play (first 7 days of Pro free) |
-| Bank linking | None, by design: manual entry or CSV statement import |
+| Bank linking | None, by design: no bank login. Manual entry, CSV statement import, or optional Pro beta that turns payment notifications of your bank apps into drafts (on the phone only, off by default) |
 | Data | Stored only on the phone; the developer runs no server |
+| Debts and funds | Debts lent or borrowed (Free: 3 open); own funds (Pro) |
 | Backups | Daily auto-backup to a chosen folder, own Google Drive, CSV export |
 | Currencies | Multiple, ECB and NBP rates by transaction date, offline |
 | Investments | Stocks, ETFs, crypto |
@@ -31,5 +32,9 @@
 - [YNAB alternative without a subscription](https://seeffe.github.io/tajnik-app/ynab-alternative-one-time-purchase/)
 - [Expense tracker without ads](https://seeffe.github.io/tajnik-app/expense-tracker-without-ads/)
 - [Budget app with stocks, ETFs and crypto](https://seeffe.github.io/tajnik-app/budget-app-with-stocks-and-crypto/)
+- [App to track money you lent and borrowed](https://seeffe.github.io/tajnik-app/debt-tracker-app-android/)
+- [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/)
 
 This repository holds the website only. The app's source code is private.
+
+To rebuild the pages after editing the texts: `python3 _build/gen_answers.py && python3 _build/gen_home.py`.

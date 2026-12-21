@@ -21,3 +21,5 @@
 - [Budget app alternative to YNAB without a subscription](https://seeffe.github.io/tajnik-app/ynab-alternative-one-time-purchase/)
 - [Expense tracker without ads](https://seeffe.github.io/tajnik-app/expense-tracker-without-ads/)
 - [Budget app that also tracks stocks, ETFs and crypto](https://seeffe.github.io/tajnik-app/budget-app-with-stocks-and-crypto/)
+- [App to track money you lent and borrowed](https://seeffe.github.io/tajnik-app/debt-tracker-app-android/)
+- [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/)
