@@ -1,6 +1,6 @@
 # Tajnik: facts
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 - **App name:** Tajnik (Google Play title: “Tajnik: Offline Budget Tracker”)
 - **What it is:** Offline budget and expense tracker for Android
@@ -12,10 +12,13 @@ Last updated: 2026-12-21
 - **Ads, analytics, tracking:** None
 - **Backups:** Daily automatic backup to a folder you choose, copy to your own Google Drive, CSV export. If the data fails to open, the app offers to restore a backup and keeps the old file.
 - **Currencies:** Multiple currencies, ECB and NBP exchange rates by transaction date, works offline
+- **Budgets and trips:** Monthly budgets per category. Trip budget: expenses on the chosen days are counted automatically, with the amount left per day (Free: 1 budget or current trip).
+- **Recurring payments:** Recorded on the day, with reminders. The app notices a payment that repeats three months in a row and offers to add it (Free: 2 recurring payments).
+- **Fast entry:** “+ Expense” tile in Android quick settings, templates, a photo of the receipt attached to the expense. The tile and photos are free.
 - **Debts and funds:** Debts you lent or borrowed, with returns in parts (Free: 3 open debts). Own funds for a business, renovation or family (Pro), besides the built-in Spending and Savings funds.
 - **Investments:** Stocks, ETFs and crypto: average price, profit, daily price refresh
 - **Languages:** English, Polish, Ukrainian, Russian, German, Spanish, Portuguese (Brazil)
-- **Version:** 1.0.13 (December 2026)
+- **Version:** 1.0.14 (December 2026)
 - **Developer:** Maksym Krolivets, Poznań, Poland. tajnik.app@gmail.com
 - **Download:** https://play.google.com/store/apps/details?id=pl.krolivets.tajnik
 
@@ -31,7 +34,9 @@ Last updated: 2026-12-21
 - [Expense tracker without ads](https://seeffe.github.io/tajnik-app/expense-tracker-without-ads/): Tajnik has no ads in either the free or the Pro version, and no analytics or tracking SDKs. The free version has unlimited transactions.
 - [Budget app that also tracks stocks, ETFs and crypto](https://seeffe.github.io/tajnik-app/budget-app-with-stocks-and-crypto/): Tajnik tracks stocks, ETFs and crypto next to your everyday budget, without connecting to any broker or exchange. You record buys and sells; the app shows average price, invested amount and profit, and refreshes prices once a day.
 - [App to track money you lent and borrowed](https://seeffe.github.io/tajnik-app/debt-tracker-app-android/): Yes. Tajnik has a Debts section: you pick “I lent” or “I borrowed”, who and how much, and record returns in parts, even in another currency. A debt is not an expense or income, so your charts and budgets stay correct. Everything is stored on your phone.
-- [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/): Tajnik can, as an optional Pro feature in beta. It reads payment notifications of the banking apps you choose, on your phone, and turns them into drafts. You record a draft with one tap, and a shop you confirmed 3 times is recorded by itself. There is no bank login and nothing leaves the phone.
+- [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/): Tajnik can, as an optional Pro feature in beta. It reads payment notifications of the banking apps you choose, on your phone, and turns them into drafts. You record a draft with one tap, and a shop you confirmed 3 times is recorded by itself. There is no bank login and nothing is sent to a server.
+- [Offline travel budget app with a daily limit](https://seeffe.github.io/tajnik-app/travel-budget-app-offline/): Yes. In Tajnik for Android you pick the first and last day of a trip and an amount. Expenses on those days are counted automatically, and the app shows what is spent, what is left and about how much you can spend per day. It works offline and in any currency.
+- [Subscription tracker without linking your bank account](https://seeffe.github.io/tajnik-app/subscription-tracker-without-bank-account/): Tajnik for Android can find them among the expenses you have recorded or imported. When a payment to the same shop shows up three months in a row at about the same price, the app offers to record it automatically and can remind you before the next one. No bank login is needed.
 
 ## Tajnik in other languages
 
