@@ -2,7 +2,8 @@
 Run: python3 _build/gen_home.py  (from repo root)"""
 import json, os, html
 from home_intl import T_INTL
-from version import VERSION, V
+from version import VERSION, V, RELEASED
+from guides import GUIDES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://seeffe.github.io/tajnik-app/'
@@ -27,7 +28,7 @@ ANSWERS = [
     ('track-expenses-from-bank-notifications', 'Track expenses from bank notifications without linking your bank'),
     ('travel-budget-app-offline', 'Offline travel budget app with a daily limit'),
     ('subscription-tracker-without-bank-account', 'Subscription tracker without linking your bank account'),
-]
+] + [(g['slug'], g['title']) for g in GUIDES if g.get('needs') is None or g['needs'] in RELEASED]
 
 T = {
 'en': dict(

@@ -39,6 +39,14 @@
 - [Offline travel budget app with a daily limit](https://seeffe.github.io/tajnik-app/travel-budget-app-offline/)
 - [Subscription tracker without linking your bank account](https://seeffe.github.io/tajnik-app/subscription-tracker-without-bank-account/)
 
+## Guides
+
+- [What budget apps really cost over five years](https://seeffe.github.io/tajnik-app/what-budget-apps-cost/)
+- [How to track spending by hand and still be doing it in March](https://seeffe.github.io/tajnik-app/how-to-track-spending-by-hand/)
+- [Android budget apps that work without a bank login, compared](https://seeffe.github.io/tajnik-app/android-budget-apps-without-bank-login/)
+
 This repository holds the website only. The app's source code is private.
 
 On a new app release, change `_build/version.py` first. To rebuild the pages after editing the texts: `python3 _build/gen_answers.py && python3 _build/gen_home.py`.
+
+Guides live in `_build/guides.py`. A guide with `needs` is left out until that feature is listed in `RELEASED` in `_build/version.py`.

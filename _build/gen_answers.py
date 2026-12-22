@@ -1,7 +1,8 @@
 """Builds the answer pages, facts.md, llms.txt and sitemap.xml.
 Run: python3 _build/gen_answers.py (then python3 _build/gen_home.py). The version and date are in version.py."""
 import json, os, html
-from version import VERSION, UPDATED, V
+from version import VERSION, UPDATED, V, RELEASED
+from guides import GUIDES
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://seeffe.github.io/tajnik-app/'
 PLAY = 'https://play.google.com/store/apps/details?id=pl.krolivets.tajnik'
@@ -127,7 +128,7 @@ PAGES = [
   notfor='Tajnik does not cancel subscriptions for you, and it cannot see payments you never recorded.'),
 ]
 
-CSS_EXTRA = ''
+PAGES += [g for g in GUIDES if g.get('needs') is None or g['needs'] in RELEASED]
 
 def facts_table(rows):
     return '<table>' + ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows) + '</table>'
@@ -148,6 +149,11 @@ def page(p):
     others = ''.join(f'<li><a href="../{o["slug"]}/">{o["title"]}</a></li>' for o in PAGES if o is not p)
     body = ''.join(f'<h2>{h}</h2>{c if c.startswith("<") else "<p>"+c+"</p>"}' for h, c in p['body'])
     notfor = f'<h2>When Tajnik is not the right choice</h2><p>{p["notfor"]}</p>' if p['notfor'] else ''
+    if p.get('sources'):
+        notfor += '<h2>Sources</h2><ul>' + ''.join(f'<li><a href="{u}" rel="nofollow">{n}</a></li>' for n, u in p['sources']) + '</ul>'
+    desc = p.get('desc') or strip(p['answer'])[:155]
+    guide_ld = {"@context":"https://schema.org","@type":"Article","headline":p['title'],"description":desc,"dateModified":UPDATED,"mainEntityOfPage":url,"image":BASE+"img/og-en.jpg","author":{"@type":"Person","name":"Maksym Krolivets"}} if p.get('guide') else None
+    guide_ld = f'\n<script type="application/ld+json">{json.dumps(guide_ld, ensure_ascii=False)}</script>' if guide_ld else ''
     faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":p['q'],"acceptedAnswer":{"@type":"Answer","text":strip(p['answer'])}}]}
     return f'''<!doctype html>
 <html lang="en">
@@ -155,7 +161,7 @@ def page(p):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{p['title']} · Tajnik</title>
-<meta name="description" content="{html.escape(strip(p['answer'])[:155])}">
+<meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="../img/favicon.png">
 <meta name="theme-color" content="#0b1414">
@@ -163,7 +169,7 @@ def page(p):
 <meta property="og:image" content="{BASE}img/og-en.jpg">
 <link rel="stylesheet" href="../style.css?v={V}">
 <script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>
-<script type="application/ld+json">{json.dumps(app_ld(strip(p['answer']), url), ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(app_ld(strip(p['answer']), url), ensure_ascii=False)}</script>{guide_ld}
 </head>
 <body>
 <div class="wrap">
