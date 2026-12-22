@@ -9,6 +9,9 @@
 - [Polish page](https://seeffe.github.io/tajnik-app/pl/)
 - [Ukrainian page](https://seeffe.github.io/tajnik-app/uk/)
 - [Russian page](https://seeffe.github.io/tajnik-app/ru/)
+- [German page](https://seeffe.github.io/tajnik-app/de/)
+- [Spanish page](https://seeffe.github.io/tajnik-app/es/)
+- [Brazilian Portuguese page](https://seeffe.github.io/tajnik-app/pt-br/)
 
 ## Answers
 

@@ -18,7 +18,7 @@
 | Backups | Daily auto-backup to a chosen folder, own Google Drive, CSV export |
 | Currencies | Multiple, ECB and NBP rates by transaction date, offline |
 | Investments | Stocks, ETFs, crypto |
-| Languages | English, Polish, Ukrainian, Russian |
+| Languages | English, Polish, Ukrainian, Russian, German, Spanish, Portuguese (Brazil) |
 | Developer | Maksym Krolivets, Poznań, Poland · tajnik.app@gmail.com |
 
 ## Common questions
