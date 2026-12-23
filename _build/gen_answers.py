@@ -3,6 +3,7 @@ Run: python3 _build/gen_answers.py (then python3 _build/gen_home.py). The versio
 import json, os, html
 from version import VERSION, UPDATED, V, RELEASED
 from guides import GUIDES
+from guides_intl import LOCAL, UI, EN_KEYS
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://seeffe.github.io/tajnik-app/'
 PLAY = 'https://play.google.com/store/apps/details?id=pl.krolivets.tajnik'
@@ -17,7 +18,7 @@ FACTS_EN = [
     ('Price', 'Free to download. Optional Tajnik Pro: one-time purchase in Google Play, no subscription. Pro free for the first 7 days of use.'),
     ('Bank linking', 'None, by design: no bank login and no open banking. You add payments by hand, import a CSV statement, or (Pro, beta, off by default) let the app turn payment notifications of your bank apps into drafts you confirm. Reading notifications happens on the phone only.'),
     ('Account / sign-up', 'Not needed'),
-    ('Where data lives', 'Only on the phone. The developer runs no server and collects no data.'),
+    ('Where data lives', 'On the phone. The developer runs no server and collects no data. If Android backup is on, Android may keep an encrypted copy in the user\'s own Google account.'),
     ('Ads, analytics, tracking', 'None'),
     ('Backups', 'Daily automatic backup to a folder you choose, copy to your own Google Drive, CSV export. If the data fails to open, the app offers to restore a backup and keeps the old file.'),
     ('Currencies', 'Multiple currencies, ECB and NBP exchange rates by transaction date, works offline'),
@@ -38,7 +39,7 @@ PAGES = [
  dict(slug='budget-app-without-bank-account', camp='q_nobank',
   title='Budget app that works without linking your bank account',
   q='Is there a budget app that doesn\'t connect to my bank?',
-  answer='Yes. <strong>Tajnik</strong> is a budget and expense tracker for Android that never asks for a bank login. You add income and expenses yourself in a few taps, or import a CSV statement exported from your bank. Nothing is sent anywhere: the data stays on your phone.',
+  answer='Yes. <strong>Tajnik</strong> is a budget and expense tracker for Android that never asks for a bank login. You add income and expenses yourself in a few taps, or import a CSV statement exported from your bank. Your records are stored on your phone, and there is no server they could be sent to.',
   body=[('Why people avoid bank linking','<ul><li>Giving a third party your bank credentials or open-banking access is a privacy risk.</li><li>Bank connections often break and need re-linking.</li><li>Automatic import makes it easy to stop paying attention to spending.</li></ul>'),
         ('How Tajnik replaces bank sync','<ul><li>Fast manual entry: amount, category, done. Templates and “repeat today” for repeated purchases, and a “+ Expense” tile in Android quick settings.</li><li>Recurring payments with reminders, so rent and bills appear by themselves. Tajnik notices monthly subscriptions and offers to add them.</li><li>CSV statement import (Pro) when you want to catch up in bulk.</li></ul>'),
         ('Optional: payments from bank notifications (Pro, beta)','<ul><li>Off by default. You switch it on in Settings → “Bank notifications” and choose which banking apps Tajnik may read.</li><li>A card payment notification becomes a draft in “Sort”; you record it with one tap. A shop you confirmed 3 times is recorded by itself.</li><li>It reads the notification on your phone. No bank login, no open banking, nothing is sent anywhere.</li></ul>')],
@@ -154,7 +155,27 @@ def app_ld(desc, url):
 
 def strip(s):
     import re
-    return re.sub('<[^>]+>','',s).replace('&amp;','&')
+    return re.sub('<[^>]+>','',s).replace('&amp;','&').replace('&nbsp;',' ')
+
+def lcode(l):
+    return 'pt-BR' if l == 'pt-br' else l
+
+def local_url(g):
+    return f"{BASE}{g['lang']}/{g['slug']}/"
+
+def alternates(key):
+    """All versions of one question, as (hreflang, address). English is also the x-default."""
+    if not key: return []
+    en = [('en', BASE + EN_KEYS[key] + '/'), ('x-default', BASE + EN_KEYS[key] + '/')] if key in EN_KEYS else []
+    return en + [(lcode(g['lang']), local_url(g)) for g in LOCAL if g['key'] == key]
+
+def alt_links(key):
+    return ''.join(f'\n<link rel="alternate" hreflang="{l}" href="{u}">' for l, u in alternates(key))
+
+def alt_xml(key):
+    return ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>' for l, u in alternates(key))
+
+KEY_OF = {slug: key for key, slug in EN_KEYS.items()}
 
 def page(p):
     url = BASE + p['slug'] + '/'
@@ -174,7 +195,7 @@ def page(p):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{p['title']} · Tajnik</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{alt_links(KEY_OF.get(p['slug']))}
 <link rel="icon" href="../img/favicon.png">
 <meta name="theme-color" content="#0b1414">
 <meta property="og:title" content="{p['title']}">
@@ -211,15 +232,70 @@ for p in PAGES:
     d = os.path.join(OUT, p['slug']); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(page(p))
 
+def local_page(g):
+    """A guide in its own language: /de/haushaltsbuch-app-ohne-abo/ and so on."""
+    u, lang, url = UI[g['lang']], lcode(g['lang']), local_url(g)
+    cta = play(g['camp'] + '_' + g['lang']).replace('&amp;referrer', f'&amp;hl={lang}&amp;referrer')
+    more = ''.join(f'<li><a href="../{o["slug"]}/">{o["title"]}</a></li>' for o in LOCAL if o['lang'] == g['lang'] and o is not g)
+    body = ''.join(f'<h2>{h}</h2>{c}' for h, c in g['body'])
+    note = u['note'].format(d='.'.join(reversed(UPDATED.split('-'))) if g['lang'] in ('pl', 'de') else '/'.join(reversed(UPDATED.split('-'))), v=VERSION)
+    img = BASE + f"img/og-{g['lang']}.jpg"
+    faq = {"@context":"https://schema.org","@type":"FAQPage","inLanguage":lang,"mainEntity":[{"@type":"Question","name":g['q'],"acceptedAnswer":{"@type":"Answer","text":strip(g['answer'])}}]}
+    art = {"@context":"https://schema.org","@type":"Article","inLanguage":lang,"headline":g['title'],"description":g['desc'],"dateModified":UPDATED,"mainEntityOfPage":url,"image":img,"author":{"@type":"Person","name":"Maksym Krolivets"}}
+    ld = ''.join(f'\n<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (faq, art))
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{g['title']} · Tajnik</title>
+<meta name="description" content="{html.escape(g['desc'])}">
+<link rel="canonical" href="{url}">{alt_links(g['key'])}
+<link rel="icon" href="../../img/favicon.png">
+<meta name="theme-color" content="#0b1414">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{g['title']}">
+<meta property="og:description" content="{html.escape(g['desc'])}">
+<meta property="og:image" content="{img}">
+<meta property="og:url" content="{url}">
+<link rel="stylesheet" href="../../style.css?v={V}">{ld}
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="../"><img src="../../img/icon-192.png" alt="" width="36" height="36">Tajnik</a></header>
+<main class="article">
+<article>
+<h1>{g['title']}</h1>
+<p class="q">{g['q']}</p>
+<p class="answer">{g['answer']}</p>
+{body}
+<h2>{u['notfor']}</h2><p>{g['notfor']}</p>
+<h2>{u['h']}</h2><p>{u['about']}</p>
+<p><a class="cta" href="{cta}">{u['cta']}</a></p>
+<h2>{u['more']}</h2>
+<ul>{more}</ul>
+<p class="note">{note}</p>
+</article>
+</main>
+<footer>Tajnik · Maksym Krolivets · <a href="../">{u['home']}</a> · <a href="https://seeffe.github.io/tajnik-privacy/">{u['privacy']}</a> · <a href="mailto:tajnik.app@gmail.com">tajnik.app@gmail.com</a></footer>
+</div>
+</body>
+</html>
+'''
+
+for g in LOCAL:
+    d = os.path.join(OUT, g['lang'], g['slug']); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w').write(local_page(g))
+
 # facts.md + llms.txt + sitemap.xml
 LANG_FACTS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'facts_languages.md')).read()
 facts_md = '# Tajnik: facts\n\nLast updated: ' + UPDATED + '\n\n' + '\n'.join(f'- **{k}:** {strip(v)}' for k, v in FACTS_EN) + '\n\n## Questions this app answers\n\n' + '\n'.join(f'- [{p["title"]}]({BASE}{p["slug"]}/): {strip(p["answer"])}' for p in PAGES) + '\n\n' + LANG_FACTS
 open(os.path.join(OUT, 'facts.md'), 'w').write(facts_md)
-llms = '# Tajnik\n\n> Offline budget and expense tracker for Android. No account, no bank linking, no ads, no server. Free; Tajnik Pro is a one-time purchase, not a subscription. Google Play: ' + PLAY + '\n\n## Facts\n\n- [All facts in one file](' + BASE + 'facts.md)\n- [Home page](' + BASE + ')\n- [Polish page](' + BASE + 'pl/)\n- [Ukrainian page](' + BASE + 'uk/)\n- [Russian page](' + BASE + 'ru/)\n- [German page](' + BASE + 'de/)\n- [Spanish page](' + BASE + 'es/)\n- [Brazilian Portuguese page](' + BASE + 'pt-br/)\n\n## Answers\n\n' + '\n'.join(f'- [{p["title"]}]({BASE}{p["slug"]}/)' for p in PAGES) + '\n'
+llms = '# Tajnik\n\n> Offline budget and expense tracker for Android. No account, no bank linking, no ads, no server. Free; Tajnik Pro is a one-time purchase, not a subscription. Google Play: ' + PLAY + '\n\n## Facts\n\n- [All facts in one file](' + BASE + 'facts.md)\n- [Home page](' + BASE + ')\n- [Polish page](' + BASE + 'pl/)\n- [Ukrainian page](' + BASE + 'uk/)\n- [Russian page](' + BASE + 'ru/)\n- [German page](' + BASE + 'de/)\n- [Spanish page](' + BASE + 'es/)\n- [Brazilian Portuguese page](' + BASE + 'pt-br/)\n\n## Answers\n\n' + '\n'.join(f'- [{p["title"]}]({BASE}{p["slug"]}/)' for p in PAGES) + '\n\n## Guides in other languages\n\n' + '\n'.join(f'- [{g["title"]}]({local_url(g)}) ({lcode(g["lang"])})' for g in LOCAL) + '\n'
 open(os.path.join(OUT, 'llms.txt'), 'w').write(llms)
 
 alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{'pt-BR' if l == 'pt-br' else l}" href="{BASE}{"" if l == "en" else l + "/"}"/>' for l in ['en', 'pl', 'uk', 'ru', 'de', 'es', 'pt-br'])
-urls = [(BASE, alts)] + [(BASE + l + '/', alts) for l in ['pl', 'uk', 'ru', 'de', 'es', 'pt-br']] + [(BASE + p['slug'] + '/', '') for p in PAGES] + [(BASE + 'facts.md', '')]
+urls = [(BASE, alts)] + [(BASE + l + '/', alts) for l in ['pl', 'uk', 'ru', 'de', 'es', 'pt-br']] + [(BASE + p['slug'] + '/', alt_xml(KEY_OF.get(p['slug']))) for p in PAGES] + [(local_url(g), alt_xml(g['key'])) for g in LOCAL] + [(BASE + 'facts.md', '')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{UPDATED}</lastmod>{a}</url>\n' for u, a in urls) + '</urlset>\n'
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write(sm)
 print(len(urls), 'urls')

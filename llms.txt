@@ -33,3 +33,18 @@
 - [How to track spending by hand and still be doing it in March](https://seeffe.github.io/tajnik-app/how-to-track-spending-by-hand/)
 - [Android budget apps that work without a bank login, compared](https://seeffe.github.io/tajnik-app/android-budget-apps-without-bank-login/)
 - [How to switch budget apps without losing your history](https://seeffe.github.io/tajnik-app/switch-budget-app-keep-history/)
+
+## Guides in other languages
+
+- [Budżet domowy: Excel czy aplikacja?](https://seeffe.github.io/tajnik-app/pl/budzet-domowy-excel-czy-aplikacja/) (pl)
+- [Ile mogę wydać dziennie do wypłaty? Prosty wzór](https://seeffe.github.io/tajnik-app/pl/ile-moge-wydac-dziennie-do-wyplaty/) (pl)
+- [Wydatki zapisywane z powiadomień banku, bez logowania do banku](https://seeffe.github.io/tajnik-app/pl/wydatki-z-powiadomien-banku/) (pl)
+- [Haushaltsbuch-App ohne Abo: einmal zahlen statt monatlich](https://seeffe.github.io/tajnik-app/de/haushaltsbuch-app-ohne-abo/) (de)
+- [Haushaltsbuch: Excel-Vorlage oder App?](https://seeffe.github.io/tajnik-app/de/haushaltsbuch-excel-oder-app/) (de)
+- [Wie viel kann ich bis zum Gehalt pro Tag ausgeben?](https://seeffe.github.io/tajnik-app/de/wie-viel-pro-tag-bis-zum-gehalt/) (de)
+- [App de control de gastos sin suscripción: pagas una vez](https://seeffe.github.io/tajnik-app/es/app-control-de-gastos-sin-suscripcion/) (es)
+- [Control de gastos: ¿plantilla de Excel o app?](https://seeffe.github.io/tajnik-app/es/control-de-gastos-excel-o-app/) (es)
+- [¿Cuánto puedo gastar al día para llegar a fin de mes?](https://seeffe.github.io/tajnik-app/es/cuanto-puedo-gastar-al-dia/) (es)
+- [Planilha de gastos ou aplicativo: qual usar?](https://seeffe.github.io/tajnik-app/pt-br/planilha-de-gastos-ou-aplicativo/) (pt-BR)
+- [Quanto posso gastar por dia até o próximo salário?](https://seeffe.github.io/tajnik-app/pt-br/quanto-posso-gastar-por-dia/) (pt-BR)
+- [App de controle de gastos sem assinatura: pague uma vez só](https://seeffe.github.io/tajnik-app/pt-br/app-controle-de-gastos-sem-assinatura/) (pt-BR)

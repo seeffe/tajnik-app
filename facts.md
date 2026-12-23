@@ -8,7 +8,7 @@ Last updated: 2026-12-23
 - **Price:** Free to download. Optional Tajnik Pro: one-time purchase in Google Play, no subscription. Pro free for the first 7 days of use.
 - **Bank linking:** None, by design: no bank login and no open banking. You add payments by hand, import a CSV statement, or (Pro, beta, off by default) let the app turn payment notifications of your bank apps into drafts you confirm. Reading notifications happens on the phone only.
 - **Account / sign-up:** Not needed
-- **Where data lives:** Only on the phone. The developer runs no server and collects no data.
+- **Where data lives:** On the phone. The developer runs no server and collects no data. If Android backup is on, Android may keep an encrypted copy in the user's own Google account.
 - **Ads, analytics, tracking:** None
 - **Backups:** Daily automatic backup to a folder you choose, copy to your own Google Drive, CSV export. If the data fails to open, the app offers to restore a backup and keeps the old file.
 - **Currencies:** Multiple currencies, ECB and NBP exchange rates by transaction date, works offline
@@ -26,7 +26,7 @@ Last updated: 2026-12-23
 
 ## Questions this app answers
 
-- [Budget app that works without linking your bank account](https://seeffe.github.io/tajnik-app/budget-app-without-bank-account/): Yes. Tajnik is a budget and expense tracker for Android that never asks for a bank login. You add income and expenses yourself in a few taps, or import a CSV statement exported from your bank. Nothing is sent anywhere: the data stays on your phone.
+- [Budget app that works without linking your bank account](https://seeffe.github.io/tajnik-app/budget-app-without-bank-account/): Yes. Tajnik is a budget and expense tracker for Android that never asks for a bank login. You add income and expenses yourself in a few taps, or import a CSV statement exported from your bank. Your records are stored on your phone, and there is no server they could be sent to.
 - [Budget app with a one-time purchase instead of a subscription](https://seeffe.github.io/tajnik-app/budget-app-without-subscription/): Yes. Tajnik for Android is free with unlimited transactions, and its paid tier, Tajnik Pro, is a one-time purchase in Google Play. There is no monthly or yearly fee.
 - [Offline budget app for Android](https://seeffe.github.io/tajnik-app/offline-budget-app-android/): Tajnik works fully offline. All features, including charts, budgets, goals and backups, run on the phone. The internet is only used once a day to refresh exchange rates and stock or crypto prices, and the app keeps working without it.
 - [Private budget app with no account and no data collection](https://seeffe.github.io/tajnik-app/private-budget-app/): Tajnik is built for privacy: no account, no sign-in, no bank connection, no ads, no analytics and no tracking. The developer runs no server, so there is nothing to collect. Google Play's Data safety section for Tajnik says “No data collected”.

@@ -57,3 +57,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 .article .tablewrap{overflow-x:auto}
 .article .cmp{min-width:560px}
 .article .cmp th{width:auto}
+.article .cmp3 th{width:auto}
+.article .cmp3 td{overflow-wrap:break-word}
+@media (max-width:480px){.article .cmp3{font-size:14px}.article .cmp3 th,.article .cmp3 td{padding:8px 6px}}

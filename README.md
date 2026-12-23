@@ -13,7 +13,7 @@
 | Platform | Android 8.0 or later |
 | Price | Free; optional one-time Pro purchase in Google Play (first 7 days of Pro free) |
 | Bank linking | None, by design: no bank login. Manual entry, CSV statement import, or optional Pro beta that turns payment notifications of your bank apps into drafts (on the phone only, off by default) |
-| Data | Stored only on the phone; the developer runs no server |
+| Data | Stored on the phone; the developer runs no server |
 | Budgets | Monthly per category, a month can start on any day; trip budget with the amount left per day (Free: 1 budget or current trip) |
 | Until payday | Days left and about how much you can spend a day, after goals and bills (free) |
 | Moving from another app | History, accounts and categories from a CSV or Excel file (free) |
@@ -53,4 +53,4 @@ This repository holds the website only. The app's source code is private.
 
 On a new app release, change `_build/version.py` first. To rebuild the pages after editing the texts: `python3 _build/gen_answers.py && python3 _build/gen_home.py`.
 
-Guides live in `_build/guides.py`. A guide with `needs` is left out until that feature is listed in `RELEASED` in `_build/version.py`.
+Guides in Polish, German, Spanish and Brazilian Portuguese live in `_build/guides_intl.py`; pages with the same `key` link to each other. English guides live in `_build/guides.py`. A guide with `needs` is left out until that feature is listed in `RELEASED` in `_build/version.py`.

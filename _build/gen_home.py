@@ -4,6 +4,7 @@ import json, os, html, re
 from home_intl import T_INTL
 from version import VERSION, V, RELEASED
 from guides import GUIDES
+from guides_intl import LOCAL
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://seeffe.github.io/tajnik-app/'
@@ -12,6 +13,7 @@ LANGS = ['en', 'pl', 'uk', 'ru', 'de', 'es', 'pt-br']
 HREFLANG = {l: 'pt-BR' if l == 'pt-br' else l for l in LANGS}
 # Own screenshots and share image exist only for these; the others use the English ones until theirs are made.
 SHOTS = {l for l in LANGS if l == 'en' or os.path.isdir(os.path.join(ROOT, 'img', l))}
+GUIDES_H = {'pl': 'Poradniki', 'de': 'Ratgeber', 'es': 'Guías', 'pt-br': 'Guias'}  # languages with own guides (guides_intl.py)
 LANG_LABEL = {'en': 'EN', 'pl': 'PL', 'uk': 'UA', 'ru': 'RU', 'de': 'DE', 'es': 'ES', 'pt-br': 'PT'}
 OG_LOCALE = {'en': 'en_US', 'pl': 'pl_PL', 'uk': 'uk_UA', 'ru': 'ru_RU', 'de': 'de_DE', 'es': 'es_ES', 'pt-br': 'pt_BR'}
 ANSWERS = [
@@ -36,7 +38,7 @@ T = {
  title='Tajnik: offline budget app for Android with no bank linking',
  desc='Tajnik is a private budget and expense tracker for Android. No account, no bank connection, no ads, no server. Free with unlimited transactions; Pro is a one-time purchase, not a subscription.',
  h1='A budget app that keeps your money <em>to yourself</em>',
- lead='Tajnik is an offline budget and expense tracker for Android. No account, no bank login, no ads, no subscription. Everything stays on your phone.',
+ lead='Tajnik is an offline budget and expense tracker for Android. No account, no bank login, no ads, no subscription. Your records are stored on your phone, and there is no server to send them to.',
  pills=['No bank linking', 'No sign-up', 'No server', 'Pay once for Pro'],
  cta='Get it on Google Play', note='Free · Android 8.0+ · English, Deutsch, Español, Português and 3 more languages',
  why_h='Why no bank sync?',
@@ -67,7 +69,7 @@ T = {
       ('How much can I spend a day until payday?', 'Add your salary to Plans → “Recurring payments” as income, and Home shows the days left and an amount per day. It takes the money in the fund your salary goes to and subtracts goals and recurring payments due before payday; tap the line to see the maths. If you are paid on the 10th, set Settings → “Start of the month” to 10, and budgets and charts run from payday to payday. All of this is free.'),
       ('Can I bring my history from another budget app?', 'Yes, for free. Export a CSV or Excel (.xlsx) file from the old app, then in Tajnik open Settings → “Backups and data” → “Import from a bank or another app”. Operations, accounts, categories and transfers come over, and you see everything before it is saved. Checked with files from Monefy and Money Manager. <a href="switch-budget-app-keep-history/">Step by step</a>'),
       ('Does Tajnik have a subscription?', 'No. The free version is complete and stays free. Tajnik Pro is a one-time purchase through Google Play and is restored automatically on a new phone with the same Google account.'),
-      ('Where is my data stored?', 'Only on your phone. I have no server and collect no data. You choose where backups go: a folder on the phone or your own Google Drive. If Android backup is turned on, Android may keep an encrypted copy in your own Google account; I have no access to it.'),
+      ('Where is my data stored?', 'On your phone. I have no server and collect no data. You choose where backups go: a folder on the phone or your own Google Drive. If Android backup is turned on, Android may keep an encrypted copy in your own Google account; I have no access to it.'),
       ('Does it work offline?', 'Yes. The internet is only used to refresh exchange rates and prices once a day.'),
       ('Is it an alternative to Mint, YNAB or other subscription budget apps?', 'If you want a simple manual budget without a bank connection and without a monthly fee, yes. If you need automatic bank sync, Tajnik is not that app, on purpose; the optional notification import is a helper that saves drafts for you to confirm.'),
       ('In which countries is Tajnik available?', 'Worldwide on Google Play. The app is in English, Polish, Ukrainian, Russian, German, Spanish and Portuguese (Brazil) and works with any currency.'),
@@ -79,7 +81,7 @@ T = {
  title='Tajnik: aplikacja do budżetu domowego bez łączenia z bankiem',
  desc='Tajnik to budżet domowy na Androida, który działa w całości na telefonie. Bez konta, bez logowania do banku, bez reklam i bez subskrypcji. Pro kupujesz raz.',
  h1='Budżet domowy, który <em>zostaje u Ciebie</em>',
- lead='Tajnik to prosta aplikacja do budżetu domowego na Androida. Bez konta, bez logowania do banku, bez reklam, bez subskrypcji. Wszystko zostaje w telefonie.',
+ lead='Tajnik to prosta aplikacja do budżetu domowego na Androida. Bez konta, bez logowania do banku, bez reklam, bez subskrypcji. Wpisy są zapisane w telefonie, a serwera po prostu nie ma.',
  pills=['Bez łączenia z bankiem', 'Bez rejestracji', 'Bez serwera', 'Pro kupujesz raz'],
  cta='Pobierz z Google Play', note='Za darmo · Android 8.0+ · polski, English, Deutsch i 4 inne języki',
  why_h='Dlaczego bez łączenia z bankiem?',
@@ -88,7 +90,7 @@ T = {
       ('Naprawdę widzisz wydatki', 'Dodanie wydatku to kilka sekund. Właśnie to, że wpisujesz go sam, pokazuje, gdzie uciekają pieniądze.')],
  feat_h='Co potrafi',
  feat=[('Budżet na co dzień', ['Przychody i wydatki z kategoriami, tagami, notatkami i zdjęciem paragonu', 'Budżety na miesiąc i cele oszczędnościowe', 'Od wypłaty do wypłaty: ekran główny pokazuje, ile dni zostało i ile mniej więcej możesz wydawać dziennie; miesiąc może zaczynać się dowolnego dnia', 'Budżet na wyjazd: wybierasz daty i widzisz, ile już wydano i ile zostaje na dzień', 'Płatności cykliczne co tydzień, 2 tygodnie, miesiąc lub rok, z przypomnieniem; Tajnik zauważa comiesięczne subskrypcje i proponuje je dodać', 'Szablony, podział zakupu, kalkulator w polu kwoty', 'Długi: kto jest Ci winien i komu Ty, zwroty w częściach']),
-       ('Oszczędzanie i inwestycje', ['Dwa fundusze, „Ogólny” i „Odłożone”: część każdego przychodu odkładasz automatycznie', 'Akcje, ETF-y i krypto: średnia cena i zysk', 'Kalkulator oszczędności z inflacją i podatkiem', 'Własne fundusze na firmę, remont czy rodzinę (Pro)']),
+       ('Oszczędzanie i inwestycje', ['Dwa fundusze, „Fundusz bieżący” i „Odłożone”: część każdego przychodu odkładasz automatycznie', 'Akcje, ETF-y i krypto: średnia cena i zysk', 'Kalkulator oszczędności z inflacją i podatkiem', 'Własne fundusze na firmę, remont czy rodzinę (Pro)']),
        ('Wiele walut', ['Konta w dowolnej walucie', 'Kursy NBP i EBC z dnia operacji', 'Działa offline, kursy odświeżają się raz dziennie']),
        ('Bezpieczeństwo', ['Codzienna automatyczna kopia do wybranego folderu', 'Kopia na własny Dysk Google, eksport CSV, przywracanie z pliku', 'Gdy dane się nie otworzą, aplikacja proponuje przywrócenie z kopii i nie usuwa starego pliku', 'PIN lub odcisk palca']),
        ('Analiza i wygoda', ['Wykresy i porównanie okresów', 'Prognoza wydatków na miesiąc, podsumowanie miesiąca, raport PDF', 'Kafelek „+ Wydatek” w górnym panelu telefonu, widżety', 'Motyw jasny, ciemny i AMOLED', 'Import wyciągu CSV z mBanku, PKO, ING, Millennium, Revoluta i innych', 'Przenosiny z innej aplikacji: historia, konta i kategorie z pliku CSV lub Excel']),
@@ -110,7 +112,7 @@ T = {
       ('Ile mogę wydawać dziennie do wypłaty?', 'Dodaj wypłatę w Plany → „Płatności cykliczne” jako przychód, a ekran główny pokaże, ile dni zostało i ile wychodzi na dzień. Liczą się pieniądze funduszu, na który przychodzi wypłata, minus cele i płatności cykliczne przed nią; dotknij wiersza, żeby zobaczyć obliczenie. Wypłata 10-go? Ustaw 10 w Ustawienia → „Początek miesiąca”, a budżety i wykresy będą liczyć od wypłaty do wypłaty. Wszystko za darmo.'),
       ('Czy mogę przenieść historię z innej aplikacji?', 'Tak, za darmo. Zapisz w starej aplikacji plik CSV lub Excel (.xlsx), a w Tajniku otwórz Ustawienia → „Kopie i dane” → „Import z banku lub innej aplikacji”. Przechodzą operacje, konta, kategorie i przelewy, a przed zapisaniem widzisz wszystko. Sprawdzone na plikach z Monefy i Money Manager.'),
       ('Czy Tajnik ma subskrypcję?', 'Nie. Wersja darmowa jest pełna i zostaje darmowa. Tajnik Pro to jednorazowy zakup w Google Play, na nowym telefonie wraca sam po zalogowaniu na to samo konto Google.'),
-      ('Gdzie są moje dane?', 'Tylko w telefonie. Nie mam serwera i nie zbieram danych. Kopie zapisujesz do folderu w telefonie albo na swój Dysk Google. Jeśli masz włączoną kopię zapasową Androida, Android może trzymać zaszyfrowaną kopię na Twoim koncie Google; ja nie mam do niej dostępu.'),
+      ('Gdzie są moje dane?', 'W telefonie. Nie mam serwera i nie zbieram danych. Kopie zapisujesz do folderu w telefonie albo na swój Dysk Google. Jeśli masz włączoną kopię zapasową Androida, Android może trzymać zaszyfrowaną kopię na Twoim koncie Google; ja nie mam do niej dostępu.'),
       ('Czy działa bez internetu?', 'Tak. Internet służy tylko do odświeżenia kursów walut i cen raz dziennie.'),
       ('Czy Tajnik liczy po kursach NBP?', 'Tak. Waluty przelicza po kursach NBP i EBC z dnia operacji, także offline.'),
       ('Czy jest wersja na iPhone?', 'Jeszcze nie. Tajnik działa na Androidzie 8.0 i nowszym.'),
@@ -121,7 +123,7 @@ T = {
  title='Tajnik: застосунок для домашнього бюджету без підключення банку',
  desc='Tajnik — облік витрат і домашній бюджет для Android. Без акаунта, без підключення банку, без реклами, без сервера. Безкоштовно без ліміту операцій; Pro купується один раз.',
  h1='Домашній бюджет, який <em>залишається у тебе</em>',
- lead='Tajnik — офлайн-облік бюджету й витрат для Android. Без акаунта, без входу в банк, без реклами, без підписки. Усе зберігається тільки в телефоні.',
+ lead='Tajnik — офлайн-облік бюджету й витрат для Android. Без акаунта, без входу в банк, без реклами, без підписки. Записи зберігаються в телефоні, а сервера просто немає.',
  pills=['Без підключення банку', 'Без реєстрації', 'Без сервера', 'Pro один раз і назавжди'],
  cta='Завантажити з Google Play', note='Безкоштовно · Android 8.0+ · українська, English, polski та ще 4 мови',
  why_h='Чому без підключення банку?',
@@ -152,7 +154,7 @@ T = {
       ('Скільки можна витрачати на день до зарплати?', 'Додай зарплату в Плани → «Регулярні платежі» як дохід, і Головна покаже, скільки днів лишилося й скільки виходить на день. Рахуються гроші фонду, куди приходить зарплата, мінус цілі та регулярні платежі до неї; натисни на рядок, щоб побачити розрахунок. Зарплата 10-го? Постав 10 у Налаштування → «Початок місяця», і бюджети з графіками рахуватимуть від зарплати до зарплати. Усе це безкоштовно.'),
       ('Чи можна перенести історію з іншого застосунку?', 'Так, безкоштовно. Збережи у старому застосунку файл CSV або Excel (.xlsx), а в Tajnik відкрий Налаштування → «Копії й дані» → «Імпорт з банку або іншого застосунку». Переходять операції, рахунки, категорії та перекази, і до збереження видно все. Перевірено на файлах Monefy і Money Manager.'),
       ('Чи є в Tajnik підписка?', 'Ні. Безкоштовна версія повноцінна й залишається безкоштовною. Tajnik Pro — одноразова покупка в Google Play, на новому телефоні відновлюється сама з тим самим акаунтом Google.'),
-      ('Де зберігаються мої дані?', 'Тільки в телефоні. У мене немає сервера, я не збираю дані. Копії зберігаєш у папку на телефоні або на свій Google Диск. Якщо ввімкнена резервна копія Android, Android може зберігати зашифровану копію у твоєму акаунті Google; доступу до неї я не маю.'),
+      ('Де зберігаються мої дані?', 'У телефоні. У мене немає сервера, я не збираю дані. Копії зберігаєш у папку на телефоні або на свій Google Диск. Якщо ввімкнена резервна копія Android, Android може зберігати зашифровану копію у твоєму акаунті Google; доступу до неї я не маю.'),
       ('Чи працює без інтернету?', 'Так. Інтернет потрібен лише, щоб раз на день оновити курси валют і ціни.'),
       ('Чи підходить для українців за кордоном?', 'Так. Можна вести рахунки у гривні та в місцевій валюті одночасно, курси НБП і ЄЦБ підтягуються самі, інтерфейс українською.'),
       ('Чи є версія для iPhone?', 'Поки що ні. Tajnik працює на Android 8.0 і новіших.'),
@@ -163,7 +165,7 @@ T = {
  title='Tajnik: приложение для домашнего бюджета без подключения банка',
  desc='Tajnik — учёт расходов и домашний бюджет для Android. Без аккаунта, без подключения банка, без рекламы, без сервера. Бесплатно без лимита операций; Pro покупается один раз.',
  h1='Домашний бюджет, который <em>остаётся у тебя</em>',
- lead='Tajnik — офлайн-учёт бюджета и расходов для Android. Без аккаунта, без входа в банк, без рекламы, без подписки. Всё хранится только в телефоне.',
+ lead='Tajnik — офлайн-учёт бюджета и расходов для Android. Без аккаунта, без входа в банк, без рекламы, без подписки. Записи хранятся в телефоне, а сервера просто нет.',
  pills=['Без подключения банка', 'Без регистрации', 'Без сервера', 'Pro один раз и навсегда'],
  cta='Скачать в Google Play', note='Бесплатно · Android 8.0+ · русский, English, polski и ещё 4 языка',
  why_h='Почему без подключения банка?',
@@ -194,7 +196,7 @@ T = {
       ('Сколько можно тратить в день до зарплаты?', 'Добавь зарплату в Планы → «Регулярные платежи» как доход, и Главная покажет, сколько дней осталось и сколько выходит в день. Считаются деньги фонда, куда приходит зарплата, минус цели и регулярные платежи до неё; нажми на строку, чтобы увидеть расчёт. Зарплата 10-го? Поставь 10 в Настройки → «Начало месяца», и бюджеты с графиками будут считать от зарплаты до зарплаты. Всё это бесплатно.'),
       ('Можно ли перенести историю из другого приложения?', 'Да, бесплатно. Сохрани в старом приложении файл CSV или Excel (.xlsx), а в Tajnik открой Настройки → «Копии и данные» → «Импорт из банка или другого приложения». Переходят операции, счета, категории и переводы, и до сохранения видно всё. Проверено на файлах Monefy и Money Manager.'),
       ('Есть ли в Tajnik подписка?', 'Нет. Бесплатная версия полноценная и остаётся бесплатной. Tajnik Pro — разовая покупка в Google Play, на новом телефоне восстанавливается сама с тем же аккаунтом Google.'),
-      ('Где хранятся мои данные?', 'Только в телефоне. У меня нет сервера, я не собираю данные. Копии сохраняешь в папку на телефоне или на свой Google Диск. Если включена резервная копия Android, Android может хранить зашифрованную копию в твоём аккаунте Google; доступа к ней у меня нет.'),
+      ('Где хранятся мои данные?', 'В телефоне. У меня нет сервера, я не собираю данные. Копии сохраняешь в папку на телефоне или на свой Google Диск. Если включена резервная копия Android, Android может хранить зашифрованную копию в твоём аккаунте Google; доступа к ней у меня нет.'),
       ('Работает ли без интернета?', 'Да. Интернет нужен только, чтобы раз в день обновить курсы валют и цены.'),
       ('Подходит ли для Казахстана, Беларуси и других стран?', 'Да. Приложение работает с любой валютой, включая тенге и белорусский рубль, интерфейс на русском. Скачивание бесплатное во всех странах, где работает Google Play.'),
       ('Есть ли версия для iPhone?', 'Пока нет. Tajnik работает на Android 8.0 и новее.'),
@@ -246,6 +248,8 @@ def build(lang):
     rows = ''.join(f'<tr><td>{a}</td><td>{b}</td><td class="yes">{c}</td></tr>' for a, b, c in t['price_rows'])
     faq = ''.join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a.replace("tajnik.app@gmail.com", "<a href=\"mailto:tajnik.app@gmail.com\">tajnik.app@gmail.com</a>")}</p></details>' for i, (q, a) in enumerate(t['faq']))
     ans = ''.join(f'<li><a href="{up}{s}/" hreflang="en">{title}</a></li>' for s, title in ANSWERS)
+    local = ''.join(f'<li><a href="{g["slug"]}/">{g["title"]}</a></li>' for g in LOCAL if g['lang'] == lang)
+    local = f'<section id="guides"><h2>{GUIDES_H[lang]}</h2><ul>{local}</ul></section>\n    ' if local else ''
     return f'''<!doctype html>
 <html lang="{HREFLANG[lang]}">
 <head>
@@ -295,7 +299,7 @@ def build(lang):
       <div class="tablewrap"><table><tr><th>{cols[0]}</th><th>{cols[1]}</th><th>{cols[2]}</th></tr>{rows}</table></div>
       <p class="note">{t['price_note']}</p></section>
     <section id="faq"><h2>{t['faq_h']}</h2>{faq}</section>
-    <section id="answers"><h2>{t['ans_h']}</h2><ul>{ans}<li><a href="{up}facts.md">{t['facts_link']}</a></li></ul></section>
+    {local}<section id="answers"><h2>{t['ans_h']}</h2><ul>{ans}<li><a href="{up}facts.md">{t['facts_link']}</a></li></ul></section>
     <section id="get"><h2>{t['try_h']}</h2><a class="cta" href="{play('landing_bottom')}">{t['cta']}</a></section>
   </main>
   <footer>Tajnik · Maksym Krolivets · <a href="https://seeffe.github.io/tajnik-privacy/">{t['privacy']}</a> · <a href="mailto:tajnik.app@gmail.com">tajnik.app@gmail.com</a><br>Google Play is a trademark of Google LLC.</footer>
