@@ -1,11 +1,11 @@
 """Builds the answer pages, facts.md, llms.txt and sitemap.xml.
-Run: python3 _build/gen_answers.py (then python3 _build/gen_home.py). Update UPDATED on every release."""
+Run: python3 _build/gen_answers.py (then python3 _build/gen_home.py). The version and date are in version.py."""
 import json, os, html
+from version import VERSION, UPDATED, V, RELEASED
+from guides import GUIDES
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://seeffe.github.io/tajnik-app/'
 PLAY = 'https://play.google.com/store/apps/details?id=pl.krolivets.tajnik'
-UPDATED = '2026-12-21'
-V = '6'  # same cache-busting number as gen_home.py
 
 def play(c):
     return PLAY + '&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3D' + c
@@ -21,10 +21,13 @@ FACTS_EN = [
     ('Ads, analytics, tracking', 'None'),
     ('Backups', 'Daily automatic backup to a folder you choose, copy to your own Google Drive, CSV export. If the data fails to open, the app offers to restore a backup and keeps the old file.'),
     ('Currencies', 'Multiple currencies, ECB and NBP exchange rates by transaction date, works offline'),
+    ('Budgets and trips', 'Monthly budgets per category. Trip budget: expenses on the chosen days are counted automatically, with the amount left per day (Free: 1 budget or current trip).'),
+    ('Recurring payments', 'Recorded on the day, with reminders. The app notices a payment that repeats three months in a row and offers to add it (Free: 2 recurring payments).'),
+    ('Fast entry', '“+ Expense” tile in Android quick settings, templates, a photo of the receipt attached to the expense. The tile and photos are free.'),
     ('Debts and funds', 'Debts you lent or borrowed, with returns in parts (Free: 3 open debts). Own funds for a business, renovation or family (Pro), besides the built-in Spending and Savings funds.'),
     ('Investments', 'Stocks, ETFs and crypto: average price, profit, daily price refresh'),
     ('Languages', 'English, Polish, Ukrainian, Russian, German, Spanish, Portuguese (Brazil)'),
-    ('Version', '1.0.13 (December 2026)'),
+    ('Version', f'{VERSION} (December 2026)'),
     ('Developer', 'Maksym Krolivets, Poznań, Poland. tajnik.app@gmail.com'),
     ('Download', f'<a href="{PLAY}">{PLAY}</a>'),
 ]
@@ -35,15 +38,15 @@ PAGES = [
   q='Is there a budget app that doesn\'t connect to my bank?',
   answer='Yes. <strong>Tajnik</strong> is a budget and expense tracker for Android that never asks for a bank login. You add income and expenses yourself in a few taps, or import a CSV statement exported from your bank. Nothing is sent anywhere: the data stays on your phone.',
   body=[('Why people avoid bank linking','<ul><li>Giving a third party your bank credentials or open-banking access is a privacy risk.</li><li>Bank connections often break and need re-linking.</li><li>Automatic import makes it easy to stop paying attention to spending.</li></ul>'),
-        ('How Tajnik replaces bank sync','<ul><li>Fast manual entry: amount, category, done. Templates and “repeat today” for repeated purchases.</li><li>Recurring payments with reminders, so rent and bills appear by themselves.</li><li>CSV statement import when you want to catch up in bulk.</li></ul>'),
+        ('How Tajnik replaces bank sync','<ul><li>Fast manual entry: amount, category, done. Templates and “repeat today” for repeated purchases, and a “+ Expense” tile in Android quick settings.</li><li>Recurring payments with reminders, so rent and bills appear by themselves. Tajnik notices monthly subscriptions and offers to add them.</li><li>CSV statement import when you want to catch up in bulk.</li></ul>'),
         ('Optional: payments from bank notifications (Pro, beta)','<ul><li>Off by default. You switch it on in Settings and choose which banking apps Tajnik may read.</li><li>A card payment notification becomes a draft in “Sort”; you record it with one tap. A shop you confirmed 3 times is recorded by itself.</li><li>It reads the notification on your phone. No bank login, no open banking, nothing is sent anywhere.</li></ul>')],
   notfor='If you want every payment from every bank to appear with zero effort and zero chance of a miss, you need an app with real bank sync. Tajnik deliberately does not connect to banks. Its notification import is a beta helper: it works for banks whose notifications it understands, and a notification you swiped away is not recovered.'),
  dict(slug='budget-app-without-subscription', camp='q_nosub',
   title='Budget app with a one-time purchase instead of a subscription',
   q='Is there a budget app without a monthly subscription?',
   answer='Yes. <strong>Tajnik</strong> for Android is free with unlimited transactions, and its paid tier, Tajnik Pro, is a <strong>one-time purchase</strong> in Google Play. There is no monthly or yearly fee.',
-  body=[('What is free forever','<ul><li>Unlimited transactions, categories and accounts</li><li>Backups, CSV export, restore, PIN lock</li><li>Up to 3 currencies, 3 investment positions, 1 budget, 2 recurring payments, 1 goal, 3 open debts</li></ul>'),
-        ('What Pro adds','<ul><li>Unlimited currencies, investments, budgets, recurring payments and goals</li><li>Your own funds, for example a business or a renovation</li><li>Spending from bank notifications (beta)</li><li>Widgets, PDF report, period comparison, bank CSV import</li><li>All accent colours and AMOLED theme</li></ul>'),
+  body=[('What is free forever','<ul><li>Unlimited transactions, categories and accounts</li><li>Backups, CSV export, restore, PIN lock</li><li>Up to 3 currencies, 3 investment positions, 1 budget or current trip, 2 recurring payments, 1 goal, 3 open debts</li></ul>'),
+        ('What Pro adds','<ul><li>Unlimited currencies, investments, budgets, trips, recurring payments and goals</li><li>Your own funds, for example a business or a renovation</li><li>Spending from bank notifications (beta)</li><li>Widgets, PDF report, period comparison, bank CSV import</li><li>All accent colours and AMOLED theme</li></ul>'),
         ('The promise','If Pro is ever lost (for example after a refund), all existing data stays fully visible and exportable. Pro is restored automatically on a new phone with the same Google account.')],
   notfor='If you need a desktop or web version, Tajnik is Android-only.'),
  dict(slug='offline-budget-app-android', camp='q_offline',
@@ -64,14 +67,14 @@ PAGES = [
   title='Multi-currency budget app for expats, travellers and freelancers',
   q='Which budget app handles several currencies well?',
   answer='<strong>Tajnik</strong> lets you keep accounts in any currency and converts with official <strong>ECB and NBP exchange rates for the date of each transaction</strong>, even offline. Currency exchanges between your own accounts are recorded with the real rate you got.',
-  body=[('Useful for','<ul><li>People living abroad who earn in one currency and send money home in another</li><li>Travellers paying in local currency</li><li>Freelancers paid in EUR or USD</li></ul>'),
+  body=[('Useful for','<ul><li>People living abroad who earn in one currency and send money home in another</li><li>Travellers paying in local currency, with a <a href="../travel-budget-app-offline/">budget for the trip</a></li><li>Freelancers paid in EUR or USD</li></ul>'),
         ('Details','<ul><li>Choose a base currency for totals</li><li>Exchange operation with fee</li><li>Debts can be returned in another currency, at a rate</li><li>Free version: up to 3 currencies; Pro: unlimited</li></ul>')],
   notfor=''),
  dict(slug='mint-alternative-without-bank-sync', camp='q_mint',
   title='Mint alternative without bank sync',
   q='What is a good Mint alternative if I don\'t want to link my bank?',
   answer='Mint was shut down by Intuit in 2024. If you want a replacement that does <strong>not</strong> need a bank connection or an account, <strong>Tajnik</strong> for Android is one option: manual entry, categories, monthly budgets, charts and savings goals, all stored on your phone, free with an optional one-time Pro purchase.',
-  body=[('What carries over from Mint habits','<ul><li>Categories and monthly budgets</li><li>Spending charts and month summaries</li><li>Bills and recurring payments with reminders</li></ul>'),
+  body=[('What carries over from Mint habits','<ul><li>Categories and monthly budgets</li><li>Spending charts and month summaries</li><li>Bills and recurring payments with reminders, and suggestions for subscriptions it notices</li></ul>'),
         ('What is different','Tajnik does not connect to banks and has no credit score or web dashboard. It is a phone-first, mostly manual budget. There is an optional Pro beta that turns payment notifications from your bank apps into drafts you confirm, on the phone only.')],
   notfor='If automatic bank import was the main reason you used Mint, choose an app with bank sync instead.'),
  dict(slug='ynab-alternative-one-time-purchase', camp='q_ynab',
@@ -103,13 +106,29 @@ PAGES = [
  dict(slug='track-expenses-from-bank-notifications', camp='q_notif',
   title='Track expenses from bank notifications without linking your bank',
   q='Can an app record my card payments from bank notifications without connecting to my bank?',
-  answer='<strong>Tajnik</strong> can, as an optional Pro feature in beta. It reads payment notifications of the banking apps you choose, on your phone, and turns them into drafts. You record a draft with one tap, and a shop you confirmed 3 times is recorded by itself. There is no bank login and nothing leaves the phone.',
-  body=[('How it works','<ul><li>Off by default. You turn it on in Settings, read what Tajnik will read, then grant notification access in Android yourself.</li><li>Only apps from the bank list are read, and each can be switched off. Notifications of other apps are not stored.</li><li>Payments, refunds, cash withdrawals and transfers wait in “Sort” with ready buttons. A BLIK withdrawal at a PKO cash machine is one entry, not two. Tick “Always like this” to teach Tajnik a shop.</li><li>If a bank and Google Wallet or Samsung Wallet both notify about one payment, it is recorded once.</li></ul>'),
+  answer='<strong>Tajnik</strong> can, as an optional Pro feature in beta. It reads payment notifications of the banking apps you choose, on your phone, and turns them into drafts. You record a draft with one tap, and a shop you confirmed 3 times is recorded by itself. There is no bank login and nothing is sent to a server.',
+  body=[('How it works','<ul><li>Off by default. You turn it on in Settings, read what Tajnik will read, then grant notification access in Android yourself.</li><li>Only apps from the bank list are read, and each can be switched off. Notifications of other apps are not stored.</li><li>Payments, refunds, cash withdrawals and transfers wait in “Sort” with ready buttons. A BLIK withdrawal at a PKO cash machine is one entry, not two. Tick “Always like this” to teach Tajnik a shop; one rule covers the whole chain.</li><li>Declined payments are skipped.</li><li>If a bank and Google Wallet or Samsung Wallet both notify about one payment, it is recorded once.</li></ul>'),
         ('Banks','Tajnik can read more than 60 banking and wallet apps from Poland, Ukraine, other European countries, the UK, the US and Canada. Notifications of mBank, PKO, Pekao, Erste (Santander), Privat24, monobank and NovaPay are checked against real examples. A bank that is read wrongly can be reported from the app.')],
   notfor='It is a beta. Notifications you swipe away cannot be recovered, a phone with aggressive battery saving may kill the listener, and a bank that words its notifications in an unusual way may be read wrongly. Check the drafts the first times.'),
+ dict(slug='travel-budget-app-offline', camp='q_travel',
+  title='Offline travel budget app with a daily limit',
+  q='Is there an app that shows how much I can spend per day on a trip, without internet?',
+  answer='Yes. In <strong>Tajnik</strong> for Android you pick the first and last day of a trip and an amount. Expenses on those days are counted automatically, and the app shows what is spent, what is left and about how much you can spend per day. It works offline and in any currency.',
+  body=[('How it works','<ul><li>Plans → Budgets → “+ Trip”: a name, two dates and, if you want, a budget in the currency you choose.</li><li>Record expenses as usual. Those on trip days are counted by themselves; untick the ones that do not belong.</li><li>Tickets or a hotel paid earlier can be ticked and added to the trip.</li><li>Rent and other recurring payments are left out unless you tick them.</li></ul>'),
+        ('Paying in another currency','Expenses in the trip currency are counted exactly. Others are converted at an exchange rate, and the total is then marked “≈”. If there is no rate for a currency, the app names it instead of quietly dropping the sum.'),
+        ('Free and Pro','A trip that has not ended yet takes the place of the one budget in the free version. Past trips do not count towards the limit. Pro has no limit on budgets and trips.')],
+  notfor='Tajnik does not split costs between travel companions and has no shared trips. If you need to settle up with friends, use a bill-splitting app.'),
+ dict(slug='subscription-tracker-without-bank-account', camp='q_subs',
+  title='Subscription tracker without linking your bank account',
+  q='Can an app find my subscriptions without access to my bank account?',
+  answer='<strong>Tajnik</strong> for Android can find them among the expenses you have recorded or imported. When a payment to the same shop shows up three months in a row at about the same price, the app offers to record it automatically and can remind you before the next one. No bank login is needed.',
+  body=[('How it works','<ul><li>The suggestion appears in Plans → Recurring payments, up to three at a time.</li><li>“Add” opens a filled-in form. Nothing is saved until you confirm.</li><li>A single price rise is understood, and two subscriptions from one shop are told apart by price.</li><li>Do not want it? Close the suggestion and it does not come back.</li></ul>'),
+        ('What it does not catch','Weekly and yearly payments, and bills with a different amount every month, are not suggested. You can add weekly, monthly and yearly payments by hand.'),
+        ('Free and Pro','Suggestions work in the free version, which has 2 recurring payments. When both are used, new suggestions stop. Pro has no limit.')],
+  notfor='Tajnik does not cancel subscriptions for you, and it cannot see payments you never recorded.'),
 ]
 
-CSS_EXTRA = ''
+PAGES += [g for g in GUIDES if g.get('needs') is None or g['needs'] in RELEASED]
 
 def facts_table(rows):
     return '<table>' + ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows) + '</table>'
@@ -130,6 +149,11 @@ def page(p):
     others = ''.join(f'<li><a href="../{o["slug"]}/">{o["title"]}</a></li>' for o in PAGES if o is not p)
     body = ''.join(f'<h2>{h}</h2>{c if c.startswith("<") else "<p>"+c+"</p>"}' for h, c in p['body'])
     notfor = f'<h2>When Tajnik is not the right choice</h2><p>{p["notfor"]}</p>' if p['notfor'] else ''
+    if p.get('sources'):
+        notfor += '<h2>Sources</h2><ul>' + ''.join(f'<li><a href="{u}" rel="nofollow">{n}</a></li>' for n, u in p['sources']) + '</ul>'
+    desc = p.get('desc') or strip(p['answer'])[:155]
+    guide_ld = {"@context":"https://schema.org","@type":"Article","headline":p['title'],"description":desc,"dateModified":UPDATED,"mainEntityOfPage":url,"image":BASE+"img/og-en.jpg","author":{"@type":"Person","name":"Maksym Krolivets"}} if p.get('guide') else None
+    guide_ld = f'\n<script type="application/ld+json">{json.dumps(guide_ld, ensure_ascii=False)}</script>' if guide_ld else ''
     faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":p['q'],"acceptedAnswer":{"@type":"Answer","text":strip(p['answer'])}}]}
     return f'''<!doctype html>
 <html lang="en">
@@ -137,7 +161,7 @@ def page(p):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{p['title']} · Tajnik</title>
-<meta name="description" content="{html.escape(strip(p['answer'])[:155])}">
+<meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="../img/favicon.png">
 <meta name="theme-color" content="#0b1414">
@@ -145,7 +169,7 @@ def page(p):
 <meta property="og:image" content="{BASE}img/og-en.jpg">
 <link rel="stylesheet" href="../style.css?v={V}">
 <script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>
-<script type="application/ld+json">{json.dumps(app_ld(strip(p['answer']), url), ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(app_ld(strip(p['answer']), url), ensure_ascii=False)}</script>{guide_ld}
 </head>
 <body>
 <div class="wrap">
@@ -160,7 +184,7 @@ def page(p):
 {notfor}
 <h2>Tajnik at a glance</h2>
 {facts_table(FACTS_EN)}
-<p class="note">Last updated {UPDATED} for Tajnik 1.0.13. Facts on this page are maintained by the developer.</p>
+<p class="note">Last updated {UPDATED} for Tajnik {VERSION}. Facts on this page are maintained by the developer.</p>
 <h2>Related questions</h2>
 <ul>{others}</ul>
 </article>

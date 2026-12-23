@@ -52,3 +52,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 .article p.answer{font-size:19px}
 .article th{width:34%}
 .article ul{padding-left:20px}
+.article td{overflow-wrap:anywhere}
+.article ol{padding-left:22px}
+.article .tablewrap{overflow-x:auto}
+.article .cmp{min-width:560px}
+.article .cmp th{width:auto}

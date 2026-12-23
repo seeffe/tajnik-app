@@ -14,6 +14,8 @@
 | Price | Free; optional one-time Pro purchase in Google Play (first 7 days of Pro free) |
 | Bank linking | None, by design: no bank login. Manual entry, CSV statement import, or optional Pro beta that turns payment notifications of your bank apps into drafts (on the phone only, off by default) |
 | Data | Stored only on the phone; the developer runs no server |
+| Budgets | Monthly per category; trip budget with the amount left per day (Free: 1 budget or current trip) |
+| Subscriptions | Payments that repeat three months in a row are noticed and offered as recurring (no bank access) |
 | Debts and funds | Debts lent or borrowed (Free: 3 open); own funds (Pro) |
 | Backups | Daily auto-backup to a chosen folder, own Google Drive, CSV export |
 | Currencies | Multiple, ECB and NBP rates by transaction date, offline |
@@ -34,7 +36,17 @@
 - [Budget app with stocks, ETFs and crypto](https://seeffe.github.io/tajnik-app/budget-app-with-stocks-and-crypto/)
 - [App to track money you lent and borrowed](https://seeffe.github.io/tajnik-app/debt-tracker-app-android/)
 - [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/)
+- [Offline travel budget app with a daily limit](https://seeffe.github.io/tajnik-app/travel-budget-app-offline/)
+- [Subscription tracker without linking your bank account](https://seeffe.github.io/tajnik-app/subscription-tracker-without-bank-account/)
+
+## Guides
+
+- [What budget apps really cost over five years](https://seeffe.github.io/tajnik-app/what-budget-apps-cost/)
+- [How to track spending by hand and still be doing it in March](https://seeffe.github.io/tajnik-app/how-to-track-spending-by-hand/)
+- [Android budget apps that work without a bank login, compared](https://seeffe.github.io/tajnik-app/android-budget-apps-without-bank-login/)
 
 This repository holds the website only. The app's source code is private.
 
-To rebuild the pages after editing the texts: `python3 _build/gen_answers.py && python3 _build/gen_home.py`.
+On a new app release, change `_build/version.py` first. To rebuild the pages after editing the texts: `python3 _build/gen_answers.py && python3 _build/gen_home.py`.
+
+Guides live in `_build/guides.py`. A guide with `needs` is left out until that feature is listed in `RELEASED` in `_build/version.py`.
