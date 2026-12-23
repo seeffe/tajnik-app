@@ -14,7 +14,9 @@
 | Price | Free; optional one-time Pro purchase in Google Play (first 7 days of Pro free) |
 | Bank linking | None, by design: no bank login. Manual entry, CSV statement import, or optional Pro beta that turns payment notifications of your bank apps into drafts (on the phone only, off by default) |
 | Data | Stored only on the phone; the developer runs no server |
-| Budgets | Monthly per category; trip budget with the amount left per day (Free: 1 budget or current trip) |
+| Budgets | Monthly per category, a month can start on any day; trip budget with the amount left per day (Free: 1 budget or current trip) |
+| Until payday | Days left and about how much you can spend a day, after goals and bills (free) |
+| Moving from another app | History, accounts and categories from a CSV or Excel file (free) |
 | Subscriptions | Payments that repeat three months in a row are noticed and offered as recurring (no bank access) |
 | Debts and funds | Debts lent or borrowed (Free: 3 open); own funds (Pro) |
 | Backups | Daily auto-backup to a chosen folder, own Google Drive, CSV export |
@@ -38,9 +40,11 @@
 - [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/)
 - [Offline travel budget app with a daily limit](https://seeffe.github.io/tajnik-app/travel-budget-app-offline/)
 - [Subscription tracker without linking your bank account](https://seeffe.github.io/tajnik-app/subscription-tracker-without-bank-account/)
+- [App that shows how much you can spend a day until payday](https://seeffe.github.io/tajnik-app/how-much-can-i-spend-until-payday/)
 
 ## Guides
 
+- [How to switch budget apps without losing your history](https://seeffe.github.io/tajnik-app/switch-budget-app-keep-history/)
 - [What budget apps really cost over five years](https://seeffe.github.io/tajnik-app/what-budget-apps-cost/)
 - [How to track spending by hand and still be doing it in March](https://seeffe.github.io/tajnik-app/how-to-track-spending-by-hand/)
 - [Android budget apps that work without a bank login, compared](https://seeffe.github.io/tajnik-app/android-budget-apps-without-bank-login/)

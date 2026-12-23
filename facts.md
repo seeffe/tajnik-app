@@ -12,13 +12,15 @@ Last updated: 2026-12-23
 - **Ads, analytics, tracking:** None
 - **Backups:** Daily automatic backup to a folder you choose, copy to your own Google Drive, CSV export. If the data fails to open, the app offers to restore a backup and keeps the old file.
 - **Currencies:** Multiple currencies, ECB and NBP exchange rates by transaction date, works offline
-- **Budgets and trips:** Monthly budgets per category. Trip budget: expenses on the chosen days are counted automatically, with the amount left per day (Free: 1 budget or current trip).
-- **Recurring payments:** Recorded on the day, with reminders. The app notices a payment that repeats three months in a row and offers to add it (Free: 2 recurring payments).
+- **Budgets and trips:** Monthly budgets per category; a month can start on any day, for example payday. Trip budget: expenses on the chosen days are counted automatically, with the amount left per day (Free: 1 budget or current trip).
+- **Until payday:** With the salary added as recurring income, Home shows the days left and about how much you can spend a day, after goals and recurring payments due before payday. Free.
+- **Moving from another app:** History, accounts, categories and transfers from a CSV or Excel (.xlsx) file, with a preview before saving. Checked with files from Monefy and Money Manager. Free.
+- **Recurring payments:** Every week, 2 weeks, month or year. Recorded on the day, with reminders. The app notices a payment that repeats three months in a row and offers to add it (Free: 2 recurring payments).
 - **Fast entry:** “+ Expense” tile in Android quick settings, templates, a photo of the receipt attached to the expense. The tile and photos are free.
 - **Debts and funds:** Debts you lent or borrowed, with returns in parts (Free: 3 open debts). Own funds for a business, renovation or family (Pro), besides the built-in Spending and Savings funds.
 - **Investments:** Stocks, ETFs and crypto: average price, profit, daily price refresh
 - **Languages:** English, Polish, Ukrainian, Russian, German, Spanish, Portuguese (Brazil)
-- **Version:** 1.0.14 (December 2026)
+- **Version:** 1.0.15 (December 2026)
 - **Developer:** Maksym Krolivets, Poznań, Poland. tajnik.app@gmail.com
 - **Download:** https://play.google.com/store/apps/details?id=pl.krolivets.tajnik
 
@@ -37,9 +39,11 @@ Last updated: 2026-12-23
 - [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/): Tajnik can, as an optional Pro feature in beta. It reads payment notifications of the banking apps you choose, on your phone, and turns them into drafts. You record a draft with one tap, and a shop you confirmed 3 times is recorded by itself. There is no bank login and nothing is sent to a server.
 - [Offline travel budget app with a daily limit](https://seeffe.github.io/tajnik-app/travel-budget-app-offline/): Yes. In Tajnik for Android you pick the first and last day of a trip and an amount. Expenses on those days are counted automatically, and the app shows what is spent, what is left and about how much you can spend per day. It works offline and in any currency.
 - [Subscription tracker without linking your bank account](https://seeffe.github.io/tajnik-app/subscription-tracker-without-bank-account/): Tajnik for Android can find them among the expenses you have recorded or imported. When a payment to the same shop shows up three months in a row at about the same price, the app offers to record it automatically and can remind you before the next one. No bank login is needed.
+- [App that shows how much you can spend a day until payday](https://seeffe.github.io/tajnik-app/how-much-can-i-spend-until-payday/): Yes. Add your salary to Tajnik for Android as recurring income, and the Home screen shows a line like “9 days to payday, ~60 a day”. The amount already leaves out money set aside for goals and recurring payments due before payday. It is free, works offline and needs no bank login.
 - [What budget apps really cost over five years](https://seeffe.github.io/tajnik-app/what-budget-apps-cost/): At today's yearly prices, five years cost about $545 for YNAB, $500 for Monarch Core and $400 for Goodbudget Premium or EveryDollar Premium. A one-time purchase stays what it was on day one: Tajnik Pro is $4.99 in the US. What the subscriptions add is mostly bank sync and access on several devices.
 - [How to track spending by hand and still be doing it in March](https://seeffe.github.io/tajnik-app/how-to-track-spending-by-hand/): Write each expense down when you pay, use a dozen categories at most, and do not set a budget in the first month. If you miss a few days, do not reconstruct them: enter one correcting sum and carry on. Any app, notebook or spreadsheet works for this.
 - [Android budget apps that work without a bank login, compared](https://seeffe.github.io/tajnik-app/android-budget-apps-without-bank-login/): Cashew and Tajnik keep your data on the phone and need no account to start. Goodbudget and YNAB also work with manual entry, but through an account with them. Choose Cashew if you want sync between devices, Goodbudget for envelopes shared at home, YNAB for its method, and Tajnik for several currencies and investments with no account at all.
+- [How to switch budget apps without losing your history](https://seeffe.github.io/tajnik-app/switch-budget-app-keep-history/): Yes. Export a CSV or Excel (.xlsx) file from your old app and open it in Tajnik: Settings → “Backups and data” → “Import from a bank or another app” → “Another money app”. Operations, accounts, categories and transfers come over, and you see everything before it is saved. It is free, and the file is read on your phone.
 
 ## Tajnik in other languages
 
