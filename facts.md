@@ -1,6 +1,6 @@
 # Tajnik: facts
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 - **App name:** Tajnik (Google Play title: “Tajnik: Offline Budget Tracker”)
 - **What it is:** Offline budget and expense tracker for Android

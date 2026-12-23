@@ -1,5 +1,6 @@
 """Longer pages: guides and comparisons. Same shape as PAGES in gen_answers.py, plus `sources`.
-Prices and facts about other apps were read on their own sites on CHECKED. Check them again before changing the date.
+Prices and facts about other apps were read on their own sites on CHECKED.
+In the guide about moving, name only apps whose real export files were tested. Check them again before changing the date.
 A guide with `needs` stays out of the site until that feature is in RELEASED (version.py)."""
 
 CHECKED = '22 December 2026'
@@ -61,8 +62,8 @@ GUIDES = [
   q='Can I move my expenses from another app to Tajnik?',
   answer='Yes. Export a <strong>CSV or Excel (.xlsx) file</strong> from your old app and open it in Tajnik: Settings → “Import from a bank or another app” → “Another money app”. Operations, accounts, categories and transfers come over, and you see everything before it is saved. It is free, and the file is read on your phone.',
   body=[('Step by step','<ol><li>In the old app, find “Export” in its settings and save a CSV or Excel file. A PDF or the app\'s own backup file will not work.</li><li>In Tajnik, open the import and choose the file.</li><li>Check what goes where: accounts, categories, and the money you have now. If a sum is different from your bank, type the real one. The history stays, the balance is corrected.</li><li>Press “Move”. If you do not like the result, Settings has “Undo the last change”.</li></ol>'),
-        ('Which apps','<p>Tajnik recognises the columns, not the app. It was prepared for the export layouts of Monefy, Wallet by BudgetBakers, Money Manager, 1Money, Spendee and Cashew. In another app, any table with a date and an amount has a good chance. If the columns are read wrongly, you can set them by hand.</p>'),
-        ('Good to know','<ul><li>The same file imported twice does not double anything.</li><li>Some apps charge for export. Wallet by BudgetBakers does, for example.</li><li>Dates like 03/04/2026 can mean March or April. Tajnik asks instead of guessing.</li><li>Do it before you cancel the old subscription, while the export still works.</li></ul>')],
+        ('Which apps','<p>Tajnik recognises the columns, not the app. It has been checked with files from Monefy and Money Manager. From another app, any table with a date and an amount has a good chance. If the columns are read wrongly, you can set them by hand.</p>'),
+        ('Good to know','<ul><li>The same file imported twice does not double anything.</li><li>Some apps charge for export, so check that first.</li><li>Dates like 03/04/2026 can mean March or April. Tajnik asks instead of guessing.</li><li>Do it before you cancel the old subscription, while the export still works.</li></ul>')],
   notfor='Budgets, goals and recurring payments are not in these files, so set them up again. It takes a few minutes.',
   sources=[]),
 ]
