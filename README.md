@@ -1,6 +1,6 @@
 # Tajnik: offline budget app for Android
 
-**Tajnik** is a private budget and expense tracker for Android. No account, no bank linking, no ads, no analytics, no server. Free with unlimited transactions; **Tajnik Pro is a one-time purchase**, not a subscription.
+**Tajnik** is a private budget and expense tracker for Android. It turns your bank’s payment notifications into expenses on the phone, with no bank login (Pro, beta). No account, no bank linking, no ads, no analytics, no server. Free with unlimited transactions; **Tajnik Pro is a one-time purchase**, not a subscription.
 
 - Google Play: https://play.google.com/store/apps/details?id=pl.krolivets.tajnik
 - Website: https://seeffe.github.io/tajnik-app/
@@ -10,11 +10,14 @@
 
 | | |
 |---|---|
+| Expenses from bank notifications | The main feature (Pro, beta, off by default): payment notifications of your bank apps become expenses, on the phone, with no bank login. Checked well with mBank and PKO; US banks not tested yet |
 | Platform | Android 8.0 or later |
 | Price | Free; optional one-time Pro purchase in Google Play (first 7 days of Pro free) |
 | Bank linking | None, by design: no bank login. Manual entry, CSV statement import, or optional Pro beta that turns payment notifications of your bank apps into drafts (on the phone only, off by default) |
-| Data | Stored only on the phone; the developer runs no server |
-| Budgets | Monthly per category; trip budget with the amount left per day (Free: 1 budget or current trip) |
+| Data | Stored on the phone; the developer runs no server |
+| Budgets | Monthly per category, a month can start on any day; trip budget with the amount left per day (Free: 1 budget or current trip) |
+| Until payday | Days left and about how much you can spend a day, after goals and bills (free) |
+| Moving from another app | History, accounts and categories from a CSV or Excel file (free) |
 | Subscriptions | Payments that repeat three months in a row are noticed and offered as recurring (no bank access) |
 | Debts and funds | Debts lent or borrowed (Free: 3 open); own funds (Pro) |
 | Backups | Daily auto-backup to a chosen folder, own Google Drive, CSV export |
@@ -25,6 +28,7 @@
 
 ## Common questions
 
+- [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/)
 - [Budget app that works without linking your bank account](https://seeffe.github.io/tajnik-app/budget-app-without-bank-account/)
 - [Budget app with a one-time purchase instead of a subscription](https://seeffe.github.io/tajnik-app/budget-app-without-subscription/)
 - [Offline budget app for Android](https://seeffe.github.io/tajnik-app/offline-budget-app-android/)
@@ -35,12 +39,13 @@
 - [Expense tracker without ads](https://seeffe.github.io/tajnik-app/expense-tracker-without-ads/)
 - [Budget app with stocks, ETFs and crypto](https://seeffe.github.io/tajnik-app/budget-app-with-stocks-and-crypto/)
 - [App to track money you lent and borrowed](https://seeffe.github.io/tajnik-app/debt-tracker-app-android/)
-- [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/)
 - [Offline travel budget app with a daily limit](https://seeffe.github.io/tajnik-app/travel-budget-app-offline/)
 - [Subscription tracker without linking your bank account](https://seeffe.github.io/tajnik-app/subscription-tracker-without-bank-account/)
+- [App that shows how much you can spend a day until payday](https://seeffe.github.io/tajnik-app/how-much-can-i-spend-until-payday/)
 
 ## Guides
 
+- [How to switch budget apps without losing your history](https://seeffe.github.io/tajnik-app/switch-budget-app-keep-history/)
 - [What budget apps really cost over five years](https://seeffe.github.io/tajnik-app/what-budget-apps-cost/)
 - [How to track spending by hand and still be doing it in March](https://seeffe.github.io/tajnik-app/how-to-track-spending-by-hand/)
 - [Android budget apps that work without a bank login, compared](https://seeffe.github.io/tajnik-app/android-budget-apps-without-bank-login/)
@@ -49,4 +54,4 @@ This repository holds the website only. The app's source code is private.
 
 On a new app release, change `_build/version.py` first. To rebuild the pages after editing the texts: `python3 _build/gen_answers.py && python3 _build/gen_home.py`.
 
-Guides live in `_build/guides.py`. A guide with `needs` is left out until that feature is listed in `RELEASED` in `_build/version.py`.
+Guides in Polish, German, Spanish and Brazilian Portuguese live in `_build/guides_intl.py`; pages with the same `key` link to each other. English guides live in `_build/guides.py`. A guide with `needs` is left out until that feature is listed in `RELEASED` in `_build/version.py`.
