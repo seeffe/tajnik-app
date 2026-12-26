@@ -5,6 +5,7 @@ from home_intl import T_INTL
 from version import VERSION, V, RELEASED
 from guides import GUIDES
 from guides_intl import LOCAL
+import notif
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://seeffe.github.io/tajnik-app/'
@@ -17,6 +18,7 @@ GUIDES_H = {'pl': 'Poradniki', 'de': 'Ratgeber', 'es': 'Guías', 'pt-br': 'Guias
 LANG_LABEL = {'en': 'EN', 'pl': 'PL', 'uk': 'UA', 'ru': 'RU', 'de': 'DE', 'es': 'ES', 'pt-br': 'PT'}
 OG_LOCALE = {'en': 'en_US', 'pl': 'pl_PL', 'uk': 'uk_UA', 'ru': 'ru_RU', 'de': 'de_DE', 'es': 'es_ES', 'pt-br': 'pt_BR'}
 ANSWERS = [
+    ('track-expenses-from-bank-notifications', 'Track expenses from bank notifications without linking your bank'),
     ('budget-app-without-bank-account', 'Budget app that works without linking your bank account'),
     ('budget-app-without-subscription', 'Budget app with a one-time purchase instead of a subscription'),
     ('offline-budget-app-android', 'Offline budget app for Android'),
@@ -27,7 +29,6 @@ ANSWERS = [
     ('expense-tracker-without-ads', 'Expense tracker without ads'),
     ('budget-app-with-stocks-and-crypto', 'Budget app that also tracks stocks, ETFs and crypto'),
     ('debt-tracker-app-android', 'App to track money you lent and borrowed'),
-    ('track-expenses-from-bank-notifications', 'Track expenses from bank notifications without linking your bank'),
     ('travel-budget-app-offline', 'Offline travel budget app with a daily limit'),
     ('subscription-tracker-without-bank-account', 'Subscription tracker without linking your bank account'),
     ('how-much-can-i-spend-until-payday', 'App that shows how much you can spend a day until payday'),
@@ -206,6 +207,7 @@ T = {
 }
 
 T.update(T_INTL)
+notif.apply(T)
 
 def url(lang):
     return BASE if lang == 'en' else BASE + lang + '/'
@@ -229,9 +231,9 @@ def build(lang):
            "countriesSupported": "Worldwide, wherever Google Play is available",
            "operatingSystem": "Android 8.0 or later", "applicationCategory": "FinanceApplication",
            "applicationSubCategory": "Budget planner, expense tracker, personal finance",
-           "keywords": "budget app, expense tracker, offline budget, no bank linking, no subscription, one-time purchase, private, multi-currency, budżet domowy, бюджет, учёт расходов, облік витрат",
+           "keywords": "budget app, expense tracker, expenses from bank notifications, offline budget, no bank linking, no subscription, one-time purchase, private, multi-currency, budżet domowy, бюджет, учёт расходов, облік витрат",
            "url": url(lang), "downloadUrl": PLAY, "installUrl": PLAY, "image": BASE + "img/icon-512.png",
-           "screenshot": [BASE + 'img/' + shot_dir + n + '.webp' for n in ['1-home', '5-expense', '2-operations', '3-plans', '4-charts']],
+           "screenshot": [BASE + 'img/' + shot_dir + n + '.webp' for n in ['1-home', '6-notifications', '5-expense', '2-operations', '3-plans', '4-charts']],
            "softwareVersion": VERSION,
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download; optional one-time Pro purchase"},
            "author": {"@type": "Person", "name": "Maksym Krolivets", "address": {"@type": "PostalAddress", "addressLocality": "Poznań", "addressCountry": "PL"}},
@@ -244,6 +246,8 @@ def build(lang):
     order = ['1-home', '5-expense', '2-operations', '3-plans', '4-charts']
     alt_by = dict(zip(['1-home', '5-expense', '2-operations', '3-plans', '4-charts'], t['shots_alt']))
     shots = ''.join(f'<img src="{img}{n}.webp?v={V}" width="540" height="1080" loading="lazy" alt="{alt_by[n]}">' for n in order)
+    own = next((g['slug'] for g in LOCAL if g['lang'] == lang and g['key'] == 'notif'), None)
+    more = own + '/' if own else up + 'track-expenses-from-bank-notifications/'
     cols = t['price_cols']
     rows = ''.join(f'<tr><td>{a}</td><td>{b}</td><td class="yes">{c}</td></tr>' for a, b, c in t['price_rows'])
     faq = ''.join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a.replace("tajnik.app@gmail.com", "<a href=\"mailto:tajnik.app@gmail.com\">tajnik.app@gmail.com</a>")}</p></details>' for i, (q, a) in enumerate(t['faq']))
@@ -292,7 +296,7 @@ def build(lang):
       </div>
       <img class="phone" src="{img}1-home.webp?v={V}" width="540" height="1080" alt="{t['shots_alt'][0]}">
     </div>
-    <section id="why"><h2>{t['why_h']}</h2><div class="grid">{why}</div></section>
+    {notif.section(lang, img, more, V)}<section id="why"><h2>{t['why_h']}</h2><div class="grid">{why}</div></section>
     <section id="features"><h2>{t['feat_h']}</h2><div class="grid">{feat}</div></section>
     <section id="screens"><h2>{t['shots_h']}</h2><div class="shots">{shots}</div></section>
     <section id="pricing"><h2>{t['price_h']}</h2>

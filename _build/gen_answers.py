@@ -14,6 +14,7 @@ def play(c):
 FACTS_EN = [
     ('App name', 'Tajnik (Google Play title: “Tajnik: Offline Budget Tracker”)'),
     ('What it is', 'Offline budget and expense tracker for Android'),
+    ('Expenses from bank notifications', 'The main feature. Pro, beta, off by default. Reads payment notifications of the bank apps you choose, on the phone, and turns them into expenses: one tap to record, and a shop confirmed 3 times records itself. No bank login, nothing is sent to a server. Checked well with mBank and PKO; PeoPay, Erste, Privat24 and NovaPay on a few notifications; other banks, including US banks, not tested yet.'),
     ('Platform', 'Android 8.0 or later. No iPhone version.'),
     ('Price', 'Free to download. Optional Tajnik Pro: one-time purchase in Google Play, no subscription. Pro free for the first 7 days of use.'),
     ('Bank linking', 'None, by design: no bank login and no open banking. You add payments by hand, import a CSV statement, or (Pro, beta, off by default) let the app turn payment notifications of your bank apps into drafts you confirm. Reading notifications happens on the phone only.'),
@@ -36,6 +37,13 @@ FACTS_EN = [
 ]
 
 PAGES = [
+ dict(slug='track-expenses-from-bank-notifications', camp='q_notif',
+  title='Track expenses from bank notifications without linking your bank',
+  q='Can an app record my card payments from bank notifications without connecting to my bank?',
+  answer='<strong>Tajnik</strong> can, as an optional Pro feature in beta. It reads payment notifications of the banking apps you choose, on your phone, and turns them into drafts. You record a draft with one tap, and a shop you confirmed 3 times is recorded by itself. There is no bank login and nothing is sent to a server.',
+  body=[('How it works','<ul><li>Off by default. You turn it on in Settings → “Bank notifications”, read what Tajnik will read, then grant notification access in Android yourself.</li><li>Only apps from the bank list are read, and each can be switched off. Notifications of other apps are not stored.</li><li>Payments, refunds, cash withdrawals and transfers wait in “Sort” with ready buttons. A BLIK withdrawal at a PKO cash machine is one entry, not two. Tick “Always like this” to teach Tajnik a shop; one rule covers the whole chain.</li><li>Declined payments are skipped.</li><li>If a bank and Google Wallet or Samsung Wallet both notify about one payment, it is recorded once.</li></ul>'),
+        ('Banks','Tajnik can read more than 60 banking and wallet apps from Poland, Ukraine, other European countries, the UK, the US and Canada. mBank and PKO are checked against many real notifications; PeoPay, Erste (Santander), Privat24 and NovaPay against only a few; the rest, including US banks, not yet. Is yours read wrongly or missing? Tap “Bank read wrong? Report” under the payment: it opens an email with card digits, balance and names hidden, and you see it before sending. A screenshot of the notification to <a href="mailto:tajnik.app@gmail.com?subject=Bank%20notification">tajnik.app@gmail.com</a> helps too.')],
+  notfor='It is a beta. Notifications you swipe away cannot be recovered, a phone with aggressive battery saving may kill the listener, and a bank that words its notifications in an unusual way may be read wrongly. Check the drafts the first times.'),
  dict(slug='budget-app-without-bank-account', camp='q_nobank',
   title='Budget app that works without linking your bank account',
   q='Is there a budget app that doesn\'t connect to my bank?',
@@ -106,13 +114,6 @@ PAGES = [
   body=[('How it works','<ul><li>Add a debt from the “+” button: who, how much, optional due date and reminder.</li><li>Record each return as it comes. It can be in another currency, at the rate you agreed.</li><li>An old debt from before you started using Tajnik can be added without changing your account balances.</li></ul>'),
         ('Free and Pro','Free tracks up to 3 open debts at once. Returning and closing a debt always works. Pro has no limit on open debts.')],
   notfor='Tajnik is not a loan calculator: it does not add interest or build repayment schedules.'),
- dict(slug='track-expenses-from-bank-notifications', camp='q_notif',
-  title='Track expenses from bank notifications without linking your bank',
-  q='Can an app record my card payments from bank notifications without connecting to my bank?',
-  answer='<strong>Tajnik</strong> can, as an optional Pro feature in beta. It reads payment notifications of the banking apps you choose, on your phone, and turns them into drafts. You record a draft with one tap, and a shop you confirmed 3 times is recorded by itself. There is no bank login and nothing is sent to a server.',
-  body=[('How it works','<ul><li>Off by default. You turn it on in Settings → “Bank notifications”, read what Tajnik will read, then grant notification access in Android yourself.</li><li>Only apps from the bank list are read, and each can be switched off. Notifications of other apps are not stored.</li><li>Payments, refunds, cash withdrawals and transfers wait in “Sort” with ready buttons. A BLIK withdrawal at a PKO cash machine is one entry, not two. Tick “Always like this” to teach Tajnik a shop; one rule covers the whole chain.</li><li>Declined payments are skipped.</li><li>If a bank and Google Wallet or Samsung Wallet both notify about one payment, it is recorded once.</li></ul>'),
-        ('Banks','Tajnik can read more than 60 banking and wallet apps from Poland, Ukraine, other European countries, the UK, the US and Canada. mBank and PKO are checked against many real notifications; PeoPay, Erste (Santander), Privat24 and NovaPay against only a few; the rest not yet. A bank that is read wrongly can be reported from the app.')],
-  notfor='It is a beta. Notifications you swipe away cannot be recovered, a phone with aggressive battery saving may kill the listener, and a bank that words its notifications in an unusual way may be read wrongly. Check the drafts the first times.'),
  dict(slug='travel-budget-app-offline', camp='q_travel',
   title='Offline travel budget app with a daily limit',
   q='Is there an app that shows how much I can spend per day on a trip, without internet?',
@@ -291,7 +292,7 @@ for g in LOCAL:
 LANG_FACTS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'facts_languages.md')).read()
 facts_md = '# Tajnik: facts\n\nLast updated: ' + UPDATED + '\n\n' + '\n'.join(f'- **{k}:** {strip(v)}' for k, v in FACTS_EN) + '\n\n## Questions this app answers\n\n' + '\n'.join(f'- [{p["title"]}]({BASE}{p["slug"]}/): {strip(p["answer"])}' for p in PAGES) + '\n\n' + LANG_FACTS
 open(os.path.join(OUT, 'facts.md'), 'w').write(facts_md)
-llms = '# Tajnik\n\n> Offline budget and expense tracker for Android. No account, no bank linking, no ads, no server. Free; Tajnik Pro is a one-time purchase, not a subscription. Google Play: ' + PLAY + '\n\n## Facts\n\n- [All facts in one file](' + BASE + 'facts.md)\n- [Home page](' + BASE + ')\n- [Polish page](' + BASE + 'pl/)\n- [Ukrainian page](' + BASE + 'uk/)\n- [Russian page](' + BASE + 'ru/)\n- [German page](' + BASE + 'de/)\n- [Spanish page](' + BASE + 'es/)\n- [Brazilian Portuguese page](' + BASE + 'pt-br/)\n\n## Answers\n\n' + '\n'.join(f'- [{p["title"]}]({BASE}{p["slug"]}/)' for p in PAGES) + '\n\n## Guides in other languages\n\n' + '\n'.join(f'- [{g["title"]}]({local_url(g)}) ({lcode(g["lang"])})' for g in LOCAL) + '\n'
+llms = '# Tajnik\n\n> Offline budget and expense tracker for Android that turns bank payment notifications into expenses on the phone, without a bank login (Pro, beta; checked well with mBank and PKO). No account, no bank linking, no ads, no server. Free; Tajnik Pro is a one-time purchase, not a subscription. Google Play: ' + PLAY + '\n\n## Facts\n\n- [All facts in one file](' + BASE + 'facts.md)\n- [Home page](' + BASE + ')\n- [Polish page](' + BASE + 'pl/)\n- [Ukrainian page](' + BASE + 'uk/)\n- [Russian page](' + BASE + 'ru/)\n- [German page](' + BASE + 'de/)\n- [Spanish page](' + BASE + 'es/)\n- [Brazilian Portuguese page](' + BASE + 'pt-br/)\n\n## Answers\n\n' + '\n'.join(f'- [{p["title"]}]({BASE}{p["slug"]}/)' for p in PAGES) + '\n\n## Guides in other languages\n\n' + '\n'.join(f'- [{g["title"]}]({local_url(g)}) ({lcode(g["lang"])})' for g in LOCAL) + '\n'
 open(os.path.join(OUT, 'llms.txt'), 'w').write(llms)
 
 alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{'pt-BR' if l == 'pt-br' else l}" href="{BASE}{"" if l == "en" else l + "/"}"/>' for l in ['en', 'pl', 'uk', 'ru', 'de', 'es', 'pt-br'])

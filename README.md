@@ -1,6 +1,6 @@
 # Tajnik: offline budget app for Android
 
-**Tajnik** is a private budget and expense tracker for Android. No account, no bank linking, no ads, no analytics, no server. Free with unlimited transactions; **Tajnik Pro is a one-time purchase**, not a subscription.
+**Tajnik** is a private budget and expense tracker for Android. It turns your bank’s payment notifications into expenses on the phone, with no bank login (Pro, beta). No account, no bank linking, no ads, no analytics, no server. Free with unlimited transactions; **Tajnik Pro is a one-time purchase**, not a subscription.
 
 - Google Play: https://play.google.com/store/apps/details?id=pl.krolivets.tajnik
 - Website: https://seeffe.github.io/tajnik-app/
@@ -10,6 +10,7 @@
 
 | | |
 |---|---|
+| Expenses from bank notifications | The main feature (Pro, beta, off by default): payment notifications of your bank apps become expenses, on the phone, with no bank login. Checked well with mBank and PKO; US banks not tested yet |
 | Platform | Android 8.0 or later |
 | Price | Free; optional one-time Pro purchase in Google Play (first 7 days of Pro free) |
 | Bank linking | None, by design: no bank login. Manual entry, CSV statement import, or optional Pro beta that turns payment notifications of your bank apps into drafts (on the phone only, off by default) |
@@ -27,6 +28,7 @@
 
 ## Common questions
 
+- [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/)
 - [Budget app that works without linking your bank account](https://seeffe.github.io/tajnik-app/budget-app-without-bank-account/)
 - [Budget app with a one-time purchase instead of a subscription](https://seeffe.github.io/tajnik-app/budget-app-without-subscription/)
 - [Offline budget app for Android](https://seeffe.github.io/tajnik-app/offline-budget-app-android/)
@@ -37,7 +39,6 @@
 - [Expense tracker without ads](https://seeffe.github.io/tajnik-app/expense-tracker-without-ads/)
 - [Budget app with stocks, ETFs and crypto](https://seeffe.github.io/tajnik-app/budget-app-with-stocks-and-crypto/)
 - [App to track money you lent and borrowed](https://seeffe.github.io/tajnik-app/debt-tracker-app-android/)
-- [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/)
 - [Offline travel budget app with a daily limit](https://seeffe.github.io/tajnik-app/travel-budget-app-offline/)
 - [Subscription tracker without linking your bank account](https://seeffe.github.io/tajnik-app/subscription-tracker-without-bank-account/)
 - [App that shows how much you can spend a day until payday](https://seeffe.github.io/tajnik-app/how-much-can-i-spend-until-payday/)

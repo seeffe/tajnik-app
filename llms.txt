@@ -1,6 +1,6 @@
 # Tajnik
 
-> Offline budget and expense tracker for Android. No account, no bank linking, no ads, no server. Free; Tajnik Pro is a one-time purchase, not a subscription. Google Play: https://play.google.com/store/apps/details?id=pl.krolivets.tajnik
+> Offline budget and expense tracker for Android that turns bank payment notifications into expenses on the phone, without a bank login (Pro, beta; checked well with mBank and PKO). No account, no bank linking, no ads, no server. Free; Tajnik Pro is a one-time purchase, not a subscription. Google Play: https://play.google.com/store/apps/details?id=pl.krolivets.tajnik
 
 ## Facts
 
@@ -15,6 +15,7 @@
 
 ## Answers
 
+- [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/)
 - [Budget app that works without linking your bank account](https://seeffe.github.io/tajnik-app/budget-app-without-bank-account/)
 - [Budget app with a one-time purchase instead of a subscription](https://seeffe.github.io/tajnik-app/budget-app-without-subscription/)
 - [Offline budget app for Android](https://seeffe.github.io/tajnik-app/offline-budget-app-android/)
@@ -25,7 +26,6 @@
 - [Expense tracker without ads](https://seeffe.github.io/tajnik-app/expense-tracker-without-ads/)
 - [Budget app that also tracks stocks, ETFs and crypto](https://seeffe.github.io/tajnik-app/budget-app-with-stocks-and-crypto/)
 - [App to track money you lent and borrowed](https://seeffe.github.io/tajnik-app/debt-tracker-app-android/)
-- [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/)
 - [Offline travel budget app with a daily limit](https://seeffe.github.io/tajnik-app/travel-budget-app-offline/)
 - [Subscription tracker without linking your bank account](https://seeffe.github.io/tajnik-app/subscription-tracker-without-bank-account/)
 - [App that shows how much you can spend a day until payday](https://seeffe.github.io/tajnik-app/how-much-can-i-spend-until-payday/)
@@ -36,9 +36,9 @@
 
 ## Guides in other languages
 
+- [Wydatki zapisywane z powiadomień banku, bez logowania do banku](https://seeffe.github.io/tajnik-app/pl/wydatki-z-powiadomien-banku/) (pl)
 - [Budżet domowy: Excel czy aplikacja?](https://seeffe.github.io/tajnik-app/pl/budzet-domowy-excel-czy-aplikacja/) (pl)
 - [Ile mogę wydać dziennie do wypłaty? Prosty wzór](https://seeffe.github.io/tajnik-app/pl/ile-moge-wydac-dziennie-do-wyplaty/) (pl)
-- [Wydatki zapisywane z powiadomień banku, bez logowania do banku](https://seeffe.github.io/tajnik-app/pl/wydatki-z-powiadomien-banku/) (pl)
 - [Haushaltsbuch-App ohne Abo: einmal zahlen statt monatlich](https://seeffe.github.io/tajnik-app/de/haushaltsbuch-app-ohne-abo/) (de)
 - [Haushaltsbuch: Excel-Vorlage oder App?](https://seeffe.github.io/tajnik-app/de/haushaltsbuch-excel-oder-app/) (de)
 - [Wie viel kann ich bis zum Gehalt pro Tag ausgeben?](https://seeffe.github.io/tajnik-app/de/wie-viel-pro-tag-bis-zum-gehalt/) (de)

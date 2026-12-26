@@ -26,6 +26,18 @@ def table(rows, cls='cmp3'):
 
 LOCAL = [
 # ------------------------------------------------------------------ Polish
+dict(lang='pl', key='notif', slug='wydatki-z-powiadomien-banku', camp='q_notif',
+ title='Wydatki zapisywane z powiadomień banku, bez logowania do banku',
+ desc='Jak zamienić powiadomienia mBanku i PKO o płatnościach w gotowe wydatki: co działa, czego nie i jakie banki są sprawdzone.',
+ q='Czy aplikacja może sama zapisywać wydatki z powiadomień banku?',
+ answer='Tak, na Androidzie. <strong>Tajnik</strong> czyta powiadomienia o płatnościach z wybranych aplikacji banków i robi z nich wpisy w budżecie domowym. Nie podajesz loginu do banku, a powiadomienia są czytane w telefonie i nie trafiają na żaden serwer. To funkcja Pro w wersji beta, domyślnie wyłączona.',
+ body=[('Jak to wygląda na co dzień', '<ol><li>Płacisz kartą lub BLIKIEM. Bank wysyła zwykłe powiadomienie.</li><li>Tajnik bierze z niego kwotę i sklep i wkłada do „Przypisz”.</li><li>Wybierasz kategorię i zapisujesz. Po 3 potwierdzeniach ten sam sklep zapisuje się już sam.</li></ol><p>Odrzucona płatność jest pomijana. Gdy o tej samej płatności powiadomi bank i Portfel Google, wpis jest jeden. Wypłata BLIKIEM z bankomatu w PKO to też jeden wpis, a nie dwa.</p>'),
+  ('Które banki są sprawdzone', '<p><strong>mBank i PKO (IKO)</strong> są sprawdzone na wielu prawdziwych powiadomieniach, PeoPay i Erste (dawny Santander) tylko na kilku. Pozostałe aplikacje z listy nie są jeszcze sprawdzone, więc przez pierwsze dni patrz, co się zapisuje. Błąd zgłosisz z aplikacji, a treść jest wcześniej zamaskowana.</p>'),
+  ('Dlaczego nie łączenie konta', '<p>Aplikacja banku też pokaże wydatki, ale zwykle nie zobaczysz w niej gotówki i własnych kategorii ze wszystkich banków razem. Usługi łączące konta wymagają za to zgody na dostęp do historii. Powiadomienie to mniej: tylko ta jedna płatność, którą telefon i tak już pokazał.</p>'),
+  ('Jak włączyć', '<ol><li>Ustawienia → „Powiadomienia banków (beta)”. Przeczytaj, co będzie czytane.</li><li>Zezwól na dostęp do powiadomień w ustawieniach Androida.</li><li>Wybierz banki i konta.</li><li>Na telefonach Xiaomi, Huawei, Samsung i Oppo wyłącz oszczędzanie baterii dla Tajnika. Inaczej telefon po cichu zatrzyma czytanie. Aplikacja pokaże, gdzie to jest.</li></ol>'),
+  ('Ile to kosztuje', '<p>Czytanie powiadomień jest w Pro. Pro kupujesz raz, bez abonamentu, a przez pierwsze 7 dni korzystania z aplikacji sprawdzisz je gratis. Ręczne wpisywanie jest darmowe bez limitu.</p>')],
+ notfor='Powiadomienia, które usuniesz, zanim Tajnik je przeczyta, nie da się odzyskać, a starszych płatności z historii konta nie dociągnie. Do nich jest import wyciągu CSV (Pro). Jeśli chcesz mieć 100% operacji bez zaglądania, wybierz aplikację z prawdziwym połączeniem z bankiem.'),
+
 dict(lang='pl', key='excel', slug='budzet-domowy-excel-czy-aplikacja', camp='q_excel',
  title='Budżet domowy: Excel czy aplikacja?',
  desc='Kiedy do budżetu domowego wystarczy Excel, a kiedy wygodniejsza jest aplikacja. Porównanie i sposób na przeniesienie arkusza bez przepisywania.',
@@ -56,18 +68,6 @@ dict(lang='pl', key='payday', slug='ile-moge-wydac-dziennie-do-wyplaty', camp='q
   ('Gdy wychodzi za mało', '<ul><li>Sprawdź, czy któryś rachunek da się przesunąć na dzień po wypłacie. Wielu dostawców pozwala zmienić termin.</li><li>Kup jedzenie na cały tydzień naraz i podziel resztę przez dni.</li><li>Odłóż mniej w tym miesiącu, ale nie zero. Wrócić z zera jest trudniej.</li></ul>'),
   ('Jak ustawić to w Tajniku', '<ol><li>Plany → „Płatności cykliczne” → „+ Cykliczna”: dodaj wypłatę jako przychód. Może być co miesiąc, co 2 tygodnie albo co tydzień.</li><li>Dodaj najważniejszy rachunek. W wersji darmowej mieszczą się 2 płatności cykliczne, w Pro ile chcesz.</li><li>Na ekranie głównym pojawi się wiersz z kwotą na dzień. Dotknij go, żeby zobaczyć obliczenie.</li><li>Jeśli budżety też mają iść od wypłaty do wypłaty, ustaw Ustawienia → „Początek miesiąca” na dzień wypłaty.</li></ol>')],
  notfor='Tajnik nie widzi Twojego banku, więc liczy z tego, co wpiszesz. Jeśli na funduszu bieżącym leży duża poduszka finansowa, kwota na dzień wyjdzie za wysoka. Trzymaj poduszkę w „Odłożonych”.'),
-
-dict(lang='pl', key='notif', slug='wydatki-z-powiadomien-banku', camp='q_notif',
- title='Wydatki zapisywane z powiadomień banku, bez logowania do banku',
- desc='Jak zamienić powiadomienia mBanku i PKO o płatnościach w gotowe wydatki: co działa, czego nie i jakie banki są sprawdzone.',
- q='Czy aplikacja może sama zapisywać wydatki z powiadomień banku?',
- answer='Tak, na Androidzie. <strong>Tajnik</strong> czyta powiadomienia o płatnościach z wybranych aplikacji banków i robi z nich wpisy w budżecie domowym. Nie podajesz loginu do banku, a powiadomienia są czytane w telefonie i nie trafiają na żaden serwer. To funkcja Pro w wersji beta, domyślnie wyłączona.',
- body=[('Jak to wygląda na co dzień', '<ol><li>Płacisz kartą lub BLIKIEM. Bank wysyła zwykłe powiadomienie.</li><li>Tajnik bierze z niego kwotę i sklep i wkłada do „Przypisz”.</li><li>Wybierasz kategorię i zapisujesz. Po 3 potwierdzeniach ten sam sklep zapisuje się już sam.</li></ol><p>Odrzucona płatność jest pomijana. Gdy o tej samej płatności powiadomi bank i Portfel Google, wpis jest jeden. Wypłata BLIKIEM z bankomatu w PKO to też jeden wpis, a nie dwa.</p>'),
-  ('Które banki są sprawdzone', '<p><strong>mBank i PKO (IKO)</strong> są sprawdzone na wielu prawdziwych powiadomieniach, PeoPay i Erste (dawny Santander) tylko na kilku. Pozostałe aplikacje z listy nie są jeszcze sprawdzone, więc przez pierwsze dni patrz, co się zapisuje. Błąd zgłosisz z aplikacji, a treść jest wcześniej zamaskowana.</p>'),
-  ('Dlaczego nie łączenie konta', '<p>Aplikacja banku też pokaże wydatki, ale zwykle nie zobaczysz w niej gotówki i własnych kategorii ze wszystkich banków razem. Usługi łączące konta wymagają za to zgody na dostęp do historii. Powiadomienie to mniej: tylko ta jedna płatność, którą telefon i tak już pokazał.</p>'),
-  ('Jak włączyć', '<ol><li>Ustawienia → „Powiadomienia banków (beta)”. Przeczytaj, co będzie czytane.</li><li>Zezwól na dostęp do powiadomień w ustawieniach Androida.</li><li>Wybierz banki i konta.</li><li>Na telefonach Xiaomi, Huawei, Samsung i Oppo wyłącz oszczędzanie baterii dla Tajnika. Inaczej telefon po cichu zatrzyma czytanie. Aplikacja pokaże, gdzie to jest.</li></ol>'),
-  ('Ile to kosztuje', '<p>Czytanie powiadomień jest w Pro. Pro kupujesz raz, bez abonamentu, a przez pierwsze 7 dni korzystania z aplikacji sprawdzisz je gratis. Ręczne wpisywanie jest darmowe bez limitu.</p>')],
- notfor='Powiadomienia, które usuniesz, zanim Tajnik je przeczyta, nie da się odzyskać, a starszych płatności z historii konta nie dociągnie. Do nich jest import wyciągu CSV (Pro). Jeśli chcesz mieć 100% operacji bez zaglądania, wybierz aplikację z prawdziwym połączeniem z bankiem.'),
 
 # ------------------------------------------------------------------ German
 dict(lang='de', key='nosub', slug='haushaltsbuch-app-ohne-abo', camp='q_nosub',
