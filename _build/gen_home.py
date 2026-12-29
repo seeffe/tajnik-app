@@ -5,7 +5,7 @@ from home_intl import T_INTL
 from version import VERSION, V, RELEASED
 from guides import GUIDES
 from guides_intl import LOCAL
-import notif
+import notif, news
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://seeffe.github.io/tajnik-app/'
@@ -24,6 +24,8 @@ ANSWERS = [
     ('offline-budget-app-android', 'Offline budget app for Android'),
     ('private-budget-app', 'Private budget app with no account and no data collection'),
     ('multi-currency-budget-app', 'Multi-currency budget app for expats, travellers and freelancers'),
+    ('record-refund-in-budget-app', 'How to record a refund in a budget app'),
+    ('credit-card-in-budget-app-without-bank-login', 'Track a credit card in a budget app without a bank login'),
     ('mint-alternative-without-bank-sync', 'Mint alternative without bank sync'),
     ('ynab-alternative-one-time-purchase', 'Budget app alternative to YNAB without a subscription'),
     ('expense-tracker-without-ads', 'Expense tracker without ads'),
@@ -207,6 +209,7 @@ T = {
 }
 
 T.update(T_INTL)
+news.apply(T, notif.NOTIF)
 notif.apply(T)
 
 def url(lang):

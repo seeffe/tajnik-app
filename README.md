@@ -21,6 +21,7 @@
 | Subscriptions | Payments that repeat three months in a row are noticed and offered as recurring (no bank access) |
 | Debts and funds | Debts lent or borrowed (Free: 3 open); own funds (Pro) |
 | Backups | Daily auto-backup to a chosen folder, own Google Drive, CSV export |
+| Refunds and credit cards | A refund makes the purchase smaller and is not income; a card shows what is left of its limit, no bank connection (free) |
 | Currencies | Multiple, ECB and NBP rates by transaction date, offline |
 | Investments | Stocks, ETFs, crypto |
 | Languages | English, Polish, Ukrainian, Russian, German, Spanish, Portuguese (Brazil) |
@@ -34,6 +35,8 @@
 - [Offline budget app for Android](https://seeffe.github.io/tajnik-app/offline-budget-app-android/)
 - [Private budget app with no account and no data collection](https://seeffe.github.io/tajnik-app/private-budget-app/)
 - [Multi-currency budget app](https://seeffe.github.io/tajnik-app/multi-currency-budget-app/)
+- [How to record a refund in a budget app](https://seeffe.github.io/tajnik-app/record-refund-in-budget-app/)
+- [Track a credit card in a budget app without a bank login](https://seeffe.github.io/tajnik-app/credit-card-in-budget-app-without-bank-login/)
 - [Mint alternative without bank sync](https://seeffe.github.io/tajnik-app/mint-alternative-without-bank-sync/)
 - [YNAB alternative without a subscription](https://seeffe.github.io/tajnik-app/ynab-alternative-one-time-purchase/)
 - [Expense tracker without ads](https://seeffe.github.io/tajnik-app/expense-tracker-without-ads/)
@@ -52,6 +55,6 @@
 
 This repository holds the website only. The app's source code is private.
 
-On a new app release, change `_build/version.py` first. To rebuild the pages after editing the texts: `python3 _build/gen_answers.py && python3 _build/gen_home.py`.
+On a new app release, change `_build/version.py` first. Texts for a version that is not out yet are already in the sources behind `since('1.0.17')` and appear once `VERSION` reaches it. To rebuild the pages after editing the texts: `python3 _build/gen_answers.py && python3 _build/gen_home.py`.
 
 Guides in Polish, German, Spanish and Brazilian Portuguese live in `_build/guides_intl.py`; pages with the same `key` link to each other. English guides live in `_build/guides.py`. A guide with `needs` is left out until that feature is listed in `RELEASED` in `_build/version.py`.
