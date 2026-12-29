@@ -1,12 +1,14 @@
 """Builds the answer pages, facts.md, llms.txt and sitemap.xml.
 Run: python3 _build/gen_answers.py (then python3 _build/gen_home.py). The version and date are in version.py."""
 import json, os, html
-from version import VERSION, UPDATED, V, RELEASED
+from version import VERSION, UPDATED, V, RELEASED, MONTH, since
 from guides import GUIDES
 from guides_intl import LOCAL, UI, EN_KEYS
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://seeffe.github.io/tajnik-app/'
 PLAY = 'https://play.google.com/store/apps/details?id=pl.krolivets.tajnik'
+
+N17 = since('1.0.17')  # texts about 1.0.17 wait here until version.py says it is out
 
 def play(c):
     return PLAY + '&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3D' + c
@@ -14,7 +16,7 @@ def play(c):
 FACTS_EN = [
     ('App name', 'Tajnik (Google Play title: “Tajnik: Offline Budget Tracker”)'),
     ('What it is', 'Offline budget and expense tracker for Android'),
-    ('Expenses from bank notifications', 'The main feature. Pro, beta, off by default. Reads payment notifications of the bank apps you choose, on the phone, and turns them into expenses: one tap to record, and a shop confirmed 3 times records itself. No bank login, nothing is sent to a server. Checked well with mBank and PKO; PeoPay, Erste, Privat24 and NovaPay on a few notifications; other banks, including US banks, not tested yet.'),
+    ('Expenses from bank notifications', 'The main feature. Pro, beta, off by default. Reads payment notifications of the bank apps you choose, on the phone, and turns them into expenses: one tap to record, and a shop confirmed 3 times records itself.' + (' A corrected shop name is remembered.' if N17 else '') + ' No bank login, nothing is sent to a server. Checked well with mBank and PKO; PeoPay, Erste, Privat24 and NovaPay on a few notifications; other banks, including US banks, not tested yet.' + (' An example of a notification can be sent to the developer from the app without Pro.' if N17 else '')),
     ('Platform', 'Android 8.0 or later. No iPhone version.'),
     ('Price', 'Free to download. Optional Tajnik Pro: one-time purchase in Google Play, no subscription. Pro free for the first 7 days of use.'),
     ('Bank linking', 'None, by design: no bank login and no open banking. You add payments by hand, import a CSV statement, or (Pro, beta, off by default) let the app turn payment notifications of your bank apps into drafts you confirm. Reading notifications happens on the phone only.'),
@@ -22,7 +24,9 @@ FACTS_EN = [
     ('Where data lives', 'On the phone. The developer runs no server and collects no data. If Android backup is on, Android may keep an encrypted copy in the user\'s own Google account.'),
     ('Ads, analytics, tracking', 'None'),
     ('Backups', 'Daily automatic backup to a folder you choose, copy to your own Google Drive, CSV export. If the data fails to open, the app offers to restore a backup and keeps the old file.'),
-    ('Currencies', 'Multiple currencies, ECB and NBP exchange rates by transaction date, works offline'),
+    ('Currencies', 'Multiple currencies, also several in one account, ECB and NBP exchange rates by transaction date, works offline'),
+    ('Refunds', 'A refund makes the purchase smaller, in full or in part, and is not counted as income. Free.'),
+    ('Credit cards', 'Set the card\'s limit and see what is still available. What you owe is taken off your total, and the limit is never added to it. No bank connection. Free.'),
     ('Budgets and trips', 'Monthly budgets per category; a month can start on any day, for example payday. Trip budget: expenses on the chosen days are counted automatically, with the amount left per day (Free: 1 budget or current trip).'),
     ('Until payday', 'With the salary added as recurring income, Home shows the days left and about how much you can spend a day, after goals and recurring payments due before payday. Free.'),
     ('Moving from another app', 'History, accounts, categories and transfers from a CSV or Excel (.xlsx) file, with a preview before saving. Checked with files from Monefy and Money Manager. Free.'),
@@ -31,7 +35,7 @@ FACTS_EN = [
     ('Debts and funds', 'Debts you lent or borrowed, with returns in parts (Free: 3 open debts). Own funds for a business, renovation or family (Pro), besides the built-in Spending and Savings funds.'),
     ('Investments', 'Stocks, ETFs and crypto: average price, profit, daily price refresh'),
     ('Languages', 'English, Polish, Ukrainian, Russian, German, Spanish, Portuguese (Brazil)'),
-    ('Version', f'{VERSION} (December 2026)'),
+    ('Version', f'{VERSION} ({MONTH})'),
     ('Developer', 'Maksym Krolivets, Poznań, Poland. tajnik.app@gmail.com'),
     ('Download', f'<a href="{PLAY}">{PLAY}</a>'),
 ]
@@ -41,8 +45,8 @@ PAGES = [
   title='Track expenses from bank notifications without linking your bank',
   q='Can an app record my card payments from bank notifications without connecting to my bank?',
   answer='<strong>Tajnik</strong> can, as an optional Pro feature in beta. It reads payment notifications of the banking apps you choose, on your phone, and turns them into drafts. You record a draft with one tap, and a shop you confirmed 3 times is recorded by itself. There is no bank login and nothing is sent to a server.',
-  body=[('How it works','<ul><li>Off by default. You turn it on in Settings → “Bank notifications”, read what Tajnik will read, then grant notification access in Android yourself.</li><li>Only apps from the bank list are read, and each can be switched off. Notifications of other apps are not stored.</li><li>Payments, refunds, cash withdrawals and transfers wait in “Sort” with ready buttons. A BLIK withdrawal at a PKO cash machine is one entry, not two. Tick “Always like this” to teach Tajnik a shop; one rule covers the whole chain.</li><li>Declined payments are skipped.</li><li>If a bank and Google Wallet or Samsung Wallet both notify about one payment, it is recorded once.</li></ul>'),
-        ('Banks','Tajnik can read more than 60 banking and wallet apps from Poland, Ukraine, other European countries, the UK, the US and Canada. mBank and PKO are checked against many real notifications; PeoPay, Erste (Santander), Privat24 and NovaPay against only a few; the rest, including US banks, not yet. Is yours read wrongly or missing? Tap “Bank read wrong? Report” under the payment: it opens an email where Tajnik masks card digits, balance and names; look it over before sending. A screenshot of the notification to <a href="mailto:tajnik.app@gmail.com?subject=Bank%20notification">tajnik.app@gmail.com</a> helps too.')],
+  body=[('How it works','<ul><li>Off by default. You turn it on in Settings → “Bank notifications”, read what Tajnik will read, then grant notification access in Android yourself.</li><li>Only apps from the bank list are read, and each can be switched off. Notifications of other apps are not stored.</li><li>Payments, refunds, cash withdrawals and transfers wait in “Sort” with ready buttons. A BLIK withdrawal at a PKO cash machine is one entry, not two. Tick “Always like this” to teach Tajnik a shop; one rule covers the whole chain.</li><li>Declined payments are skipped.</li><li>If a bank and Google Wallet or Samsung Wallet both notify about one payment, it is recorded once.</li>' + ('<li>If the bank writes again days later to settle a card payment, that is matched to the purchase you already have, also when you bought the same thing twice.</li><li>Bank ads that mention a sum are skipped when Tajnik recognises them.</li><li>Does the bank name a company instead of the shop? Fix the note once, and Tajnik uses your name from then on.</li>' if N17 else '') + '</ul>'),
+        ('Banks','Tajnik can read more than 60 banking and wallet apps from Poland, Ukraine, other European countries, the UK, the US and Canada. mBank and PKO are checked against many real notifications; PeoPay, Erste (Santander), Privat24 and NovaPay against only a few; the rest, including US banks, not yet. ' + ('Is yours read wrongly or missing? Settings → “Bank notifications” → “Try or send an example” opens an email with the numbers and the balance hidden; check it for names before sending. You don’t need Pro for that.' if N17 else 'Is yours read wrongly or missing? Tap “Bank read wrong? Report” under the payment: it opens an email where Tajnik masks card digits, balance and names; look it over before sending.') + ' A screenshot of the notification to <a href="mailto:tajnik.app@gmail.com?subject=Bank%20notification">tajnik.app@gmail.com</a> helps too.')],
   notfor='It is a beta. Notifications you swipe away cannot be recovered, a phone with aggressive battery saving may kill the listener, and a bank that words its notifications in an unusual way may be read wrongly. Check the drafts the first times.'),
  dict(slug='budget-app-without-bank-account', camp='q_nobank',
   title='Budget app that works without linking your bank account',
@@ -71,7 +75,7 @@ PAGES = [
   q='What is the most private budget app?',
   answer='<strong>Tajnik</strong> is built for privacy: no account, no sign-in, no bank connection, no ads, no analytics and no tracking. The developer runs no server, so there is nothing to collect. Google Play\'s Data safety section for Tajnik says “No data collected”.',
   body=[('Privacy features','<ul><li>PIN or fingerprint lock</li><li>Content hidden in the recent-apps list</li><li>Option to hide balances on screen</li></ul>'),
-        ('If you turn on bank notifications (Pro, beta)','Off by default. After an explanation screen you grant notification access in Android settings yourself. Tajnik then reads only the notifications of the banking apps on its list, and only the ones you leave switched on. For other apps it checks in memory whether a notification has an amount and stores nothing of its text. Everything is processed on the phone and nothing is sent. The text of a notification is deleted from the phone after 90 days while the import is on. The “Report” button only opens your own email app with a masked text, and you decide whether to send it.'),
+        ('If you turn on bank notifications (Pro, beta)','Off by default. After an explanation screen you grant notification access in Android settings yourself. Tajnik then reads only the notifications of the banking apps on its list, and only the ones you leave switched on. For other apps it checks in memory whether a notification has an amount and stores nothing of its text. Everything is processed on the phone and nothing is sent. The text of a notification is deleted from the phone after 90 days, and login codes and ads it recognises are not kept at all. The “Report” button only opens your own email app with a masked text, and you decide whether to send it.'),
         ('Honest note about Android backup','If Android backup is turned on, Android itself may store an encrypted copy of app data in the user\'s own Google account. The developer has no access to it. See the <a href="https://seeffe.github.io/tajnik-privacy/">privacy policy</a>.')],
   notfor=''),
  dict(slug='multi-currency-budget-app', camp='q_currency',
@@ -79,8 +83,27 @@ PAGES = [
   q='Which budget app handles several currencies well?',
   answer='<strong>Tajnik</strong> lets you keep accounts in any currency and converts with official <strong>ECB and NBP exchange rates for the date of each transaction</strong>, even offline. Currency exchanges between your own accounts are recorded with the real rate you got.',
   body=[('Useful for','<ul><li>People living abroad who earn in one currency and send money home in another</li><li>Travellers paying in local currency, with a <a href="../travel-budget-app-offline/">budget for the trip</a></li><li>Freelancers paid in EUR or USD</li></ul>'),
-        ('Details','<ul><li>Choose a base currency for totals</li><li>Exchange operation with fee</li><li>Debts can be returned in another currency, at a rate</li><li>Free version: up to 3 currencies; Pro: unlimited</li></ul>')],
+        ('Details','<ul><li>Choose a base currency for totals</li><li>One account can hold several currencies: tap it on Home and every currency has its own balance to check</li><li>Exchange operation with fee</li><li>Debts can be returned in another currency, at a rate</li><li>Free version: up to 3 currencies; Pro: unlimited</li></ul>')],
   notfor=''),
+ dict(slug='record-refund-in-budget-app', camp='q_refund',
+  title='How to record a refund in a budget app',
+  desc='A refund is not income. It should make the purchase smaller, so your category and budget stay true. How to do it, with an example.',
+  q='I returned something to the shop. Should I record the refund as income?',
+  answer='No. A refund is your own money coming back, so record it against the purchase. If you add it as income, the month shows money you never earned and the category still looks overspent. In <strong>Tajnik</strong> for Android you open the purchase, tap “Got money back” and enter the amount: the purchase gets smaller and nothing is added to income.',
+  body=[('An example','<p>You buy clothes for 120 and send a jacket back for 80. What you really spent is 40.</p><ul><li>Recorded as income: spending 120, income 80 too high, and the clothes budget looks used up.</li><li>Recorded against the purchase: spending 40, income unchanged, and 80 is back in the clothes budget.</li></ul>'),
+        ('How to do it in Tajnik','<ol><li>Open the purchase in the list and tap “Got money back”.</li><li>Tap “All of it” or type how much came back. If the purchase was split between categories, choose which part the refund is for.</li><li>Save. The entry shows how much of the original price came back, and you can remove the refund later if it was a mistake.</li></ol><p>If all of it came back, the purchase leaves the list.</p>'),
+        ('Worth knowing','<ul><li>A refund for a purchase from an earlier month makes that month’s spending smaller, not this month’s.</li><li>The money returns to the account the purchase was paid from. If the shop sent it to another account, add a transfer.</li><li>If you let Tajnik read bank notifications (Pro, beta), a refund it recognises offers to reduce the matching purchase.</li></ul>'),
+        ('Any other app','No refund button? Edit the purchase to the amount you kept and write the old price in the note. The totals come out the same.')],
+  notfor='Tajnik does not follow the return itself: it will not remind you about a parcel or a refund the shop still owes you. You can add that as a debt with a reminder.'),
+ dict(slug='credit-card-in-budget-app-without-bank-login', camp='q_credit',
+  title='Track a credit card in a budget app without a bank login',
+  desc='How to keep a credit card in a budget app by hand: what you owe, what is still available, and why the limit is not your money.',
+  q='Can I track my credit card and its limit without connecting the bank?',
+  answer='Yes. In <strong>Tajnik</strong> for Android you set the card’s limit and what you owe. Each purchase then lowers the available amount, and paying the card off raises it. What you owe is taken off your total, and the limit is never added to it. It is free, works offline and needs no bank login.',
+  body=[('Set it up','<ol><li>On Home tap the card and choose “Is it a credit card? Set its limit”.</li><li>Enter the limit, then either what you owe or what is available, as your bank shows it. The other number is worked out.</li></ol>'),
+        ('Day to day','<ul><li>Buy with the card as usual: pick it as the account of the expense. The expense counts on the day you bought, not on the day you pay the bank.</li><li>Paying the card off is a transfer from your account to the card. It is not a second expense.</li><li>Home shows, for example, “1,340 of 2,000 available”, and says so if you go over the limit.</li></ul>'),
+        ('Why the limit is not in your total','A card with a limit of 2,000 and 660 spent does not give you 1,340. It means you owe 660. An app that adds the available credit to your balance makes you look richer than you are.')],
+  notfor='Tajnik does not know your statement date, interest or instalments, and it does not pay the card for you. Keep an eye on the due date in your bank’s app, or add a recurring payment with a reminder.'),
  dict(slug='mint-alternative-without-bank-sync', camp='q_mint',
   title='Mint alternative without bank sync',
   q='What is a good Mint alternative if I don\'t want to link my bank?',
