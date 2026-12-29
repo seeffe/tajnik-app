@@ -48,6 +48,8 @@
 
 ## Guides
 
+- [Turn on a bank alert for every purchase and use it as a spending log](https://seeffe.github.io/tajnik-app/bank-purchase-alerts-as-expense-log/)
+- [Is it safe to let a budget app read your notifications?](https://seeffe.github.io/tajnik-app/is-notification-access-safe-android/)
 - [How to switch budget apps without losing your history](https://seeffe.github.io/tajnik-app/switch-budget-app-keep-history/)
 - [What budget apps really cost over five years](https://seeffe.github.io/tajnik-app/what-budget-apps-cost/)
 - [How to track spending by hand and still be doing it in March](https://seeffe.github.io/tajnik-app/how-to-track-spending-by-hand/)
