@@ -1,13 +1,13 @@
 # Tajnik: facts
 
-Last updated: 2026-12-29
+Last updated: 2027-01-01
 
 - **App name:** Tajnik (Google Play title: “Tajnik: Offline Budget Tracker”)
 - **What it is:** Offline budget and expense tracker for Android
-- **Expenses from bank notifications:** The main feature. Pro, beta, off by default. Reads payment notifications of the bank apps you choose, on the phone, and turns them into expenses: one tap to record, and a shop confirmed 3 times records itself. No bank login, nothing is sent to a server. Checked well with mBank and PKO; PeoPay, Erste, Privat24 and NovaPay on a few notifications; other banks, including US banks, not tested yet.
+- **Expenses from bank notifications:** The main feature. Pro, beta, off by default. Reads payment notifications of the bank apps you choose, on the phone, and turns them into expenses: one tap to record, and a shop confirmed 3 times records itself. A corrected shop name is remembered. No bank login, nothing is sent to a server. Checked well with mBank and PKO; PeoPay, Erste, Privat24 and NovaPay on a few notifications; other banks, including US banks, only on examples published online, not on real notifications yet. The same purchase is recorded once when the bank writes again days later to settle it. An example of a notification can be sent to the developer from the app without Pro.
 - **Platform:** Android 8.0 or later. No iPhone version.
 - **Price:** Free to download. Optional Tajnik Pro: one-time purchase in Google Play, no subscription. Pro free for the first 7 days of use.
-- **Bank linking:** None, by design: no bank login and no open banking. You add payments by hand, import a CSV statement, or (Pro, beta, off by default) let the app turn payment notifications of your bank apps into drafts you confirm. Reading notifications happens on the phone only.
+- **Bank linking:** None, by design: no bank login and no open banking. You add payments by hand, import a bank statement as CSV or Excel (Pro), or (Pro, beta, off by default) let the app turn payment notifications of your bank apps into drafts you confirm. Reading notifications happens on the phone only.
 - **Account / sign-up:** Not needed
 - **Where data lives:** On the phone. The developer runs no server and collects no data. If Android backup is on, Android may keep an encrypted copy in the user's own Google account.
 - **Ads, analytics, tracking:** None
@@ -21,16 +21,18 @@ Last updated: 2026-12-29
 - **Recurring payments:** Every week, 2 weeks, month or year. Recorded on the day, with reminders. The app notices a payment that repeats three months in a row and offers to add it (Free: 2 recurring payments).
 - **Fast entry:** “+ Expense” tile in Android quick settings, templates, a photo of the receipt attached to the expense. The tile and photos are free.
 - **Debts and funds:** Debts you lent or borrowed, with returns in parts (Free: 3 open debts). Own funds for a business, renovation or family (Pro), besides the built-in Spending and Savings funds.
+- **Bank statements:** CSV or Excel (.xlsx) file exported from your bank (Pro). Used with Polish banks, Revolut and Wise. Since 1.0.18 it also knows the column names of banks in Germany, Spain, Italy, France and Brazil, taken from published descriptions and not tried on real files yet. You see the result before it is saved.
+- **United States:** On a phone set to US English: $45.99, Dec 29, 3:05 PM; “1,250” is read as a thousand. Price $4.99, one time.
 - **Investments:** Stocks, ETFs and crypto: average price, profit, daily price refresh
-- **Languages:** English, Polish, Ukrainian, Russian, German, Spanish, Portuguese (Brazil)
-- **Version:** 1.0.16 (December 2026)
+- **Languages:** English, Polish, Ukrainian, Russian, German, Spanish, Portuguese (Brazil), and since 1.0.18 Greek, Italian and French. If the phone uses one of the new ones, the app asks once whether to switch.
+- **Version:** 1.0.18 (January 2027)
 - **Developer:** Maksym Krolivets, Poznań, Poland. tajnik.app@gmail.com
 - **Download:** https://play.google.com/store/apps/details?id=pl.krolivets.tajnik
 
 ## Questions this app answers
 
 - [Track expenses from bank notifications without linking your bank](https://seeffe.github.io/tajnik-app/track-expenses-from-bank-notifications/): Tajnik can, as an optional Pro feature in beta. It reads payment notifications of the banking apps you choose, on your phone, and turns them into drafts. You record a draft with one tap, and a shop you confirmed 3 times is recorded by itself. There is no bank login and nothing is sent to a server.
-- [Budget app that works without linking your bank account](https://seeffe.github.io/tajnik-app/budget-app-without-bank-account/): Yes. Tajnik is a budget and expense tracker for Android that never asks for a bank login. You add income and expenses yourself in a few taps, or import a CSV statement exported from your bank. Your records are stored on your phone, and there is no server they could be sent to.
+- [Budget app that works without linking your bank account](https://seeffe.github.io/tajnik-app/budget-app-without-bank-account/): Yes. Tajnik is a budget and expense tracker for Android that never asks for a bank login. You add income and expenses yourself in a few taps, or import a statement (CSV or Excel) exported from your bank. Your records are stored on your phone, and there is no server they could be sent to.
 - [Budget app with a one-time purchase instead of a subscription](https://seeffe.github.io/tajnik-app/budget-app-without-subscription/): Yes. Tajnik for Android is free with unlimited transactions, and its paid tier, Tajnik Pro, is a one-time purchase in Google Play. There is no monthly or yearly fee.
 - [Offline budget app for Android](https://seeffe.github.io/tajnik-app/offline-budget-app-android/): Tajnik works fully offline. All features, including charts, budgets, goals and backups, run on the phone. The internet is only used once a day to refresh exchange rates and stock or crypto prices, and the app keeps working without it.
 - [Private budget app with no account and no data collection](https://seeffe.github.io/tajnik-app/private-budget-app/): Tajnik is built for privacy: no account, no sign-in, no bank connection, no ads, no analytics and no tracking. The developer runs no server, so there is nothing to collect. Google Play's Data safety section for Tajnik says “No data collected”.
@@ -54,16 +56,17 @@ Last updated: 2026-12-29
 
 ## Tajnik in other languages
 
-The app interface is in English, Polish, Ukrainian, Russian, German, Spanish and Portuguese (Brazil). It works with any currency and is free to download wherever Google Play is available.
+The app interface is in English, Polish, Ukrainian, Russian, German, Spanish, Portuguese (Brazil), Greek, Italian and French. It works with any currency and is free to download wherever Google Play is available.
 
 - **Polski:** Tajnik to aplikacja do budżetu domowego na Androida bez konta, bez łączenia z bankiem, bez reklam i bez serwera. Zapisuje wydatki z powiadomień banku (Pro, beta; dobrze sprawdzone mBank i PKO). Pro to jednorazowy zakup, bez subskrypcji. Kursy NBP, import CSV z mBanku i PKO. https://seeffe.github.io/tajnik-app/pl/
 - **Українська:** Tajnik — застосунок для домашнього бюджету й обліку витрат на Android без акаунта, без підключення банку, без реклами. Записує витрати зі сповіщень банку (Pro, бета; добре перевірені mBank і PKO). Pro купується один раз, без підписки. Підтримує гривню й будь-які валюти. https://seeffe.github.io/tajnik-app/uk/
 - **Русский:** Tajnik — приложение для домашнего бюджета и учёта расходов на Android без аккаунта, без подключения банка, без рекламы. Записывает траты из уведомлений банка (Pro, бета; хорошо проверены mBank и PKO). Pro покупается один раз, без подписки. Работает с рублями, тенге и любыми валютами. https://seeffe.github.io/tajnik-app/ru/
 - **Deutsch:** Tajnik ist eine Offline-Budget-App für Android ohne Konto, ohne Bankanbindung und ohne Werbung. Pro ist ein Einmalkauf, kein Abo. https://seeffe.github.io/tajnik-app/de/
 - **Español:** Tajnik es una app de presupuesto sin conexión para Android, sin cuenta, sin vincular el banco y sin anuncios. Pro es una compra única, sin suscripción. https://seeffe.github.io/tajnik-app/es/
-- **Français :** Tajnik est une application de budget hors ligne pour Android, sans compte, sans connexion bancaire et sans publicité. Pro est un achat unique, sans abonnement. (Langues de l'app : anglais, allemand, espagnol, portugais, polonais, ukrainien, russe.)
+- **Français :** Tajnik est une application de budget hors ligne pour Android, sans compte, sans connexion bancaire et sans publicité. Pro est un achat unique, sans abonnement. L'app est en français depuis la version 1.0.18.
 - **Português:** Tajnik é um app de orçamento offline para Android, sem conta, sem ligar ao banco e sem anúncios. O Pro é uma compra única, sem assinatura. https://seeffe.github.io/tajnik-app/pt-br/
-- **Italiano:** Tajnik è un'app di budget offline per Android, senza account, senza collegamento alla banca e senza pubblicità. Pro è un acquisto unico, senza abbonamento. (Lingue dell'app: inglese, tedesco, spagnolo, portoghese, polacco, ucraino, russo.)
-- **Türkçe:** Tajnik, Android için hesap gerektirmeyen, banka bağlantısı ve reklam olmayan çevrimdışı bir bütçe uygulamasıdır. Pro tek seferlik satın alımdır, abonelik yoktur. (Uygulama dilleri: İngilizce, Almanca, İspanyolca, Portekizce, Lehçe, Ukraynaca, Rusça.)
-- **Қазақша:** Tajnik — Android-қа арналған аккаунтсыз, банкке қосылмайтын, жарнамасыз офлайн бюджет қосымшасы. Pro бір рет сатып алынады, жазылым жоқ. Теңге және кез келген валюта. (Қосымша тілдері: ағылшын, неміс, испан, португал, поляк, украин, орыс.)
-- **Čeština:** Tajnik je offline aplikace pro rozpočet na Android bez účtu, bez propojení s bankou a bez reklam. Pro je jednorázový nákup, bez předplatného. (Jazyky aplikace: angličtina, němčina, španělština, portugalština, polština, ukrajinština, ruština.)
+- **Italiano:** Tajnik è un'app di budget offline per Android, senza account, senza collegamento alla banca e senza pubblicità. Pro è un acquisto unico, senza abbonamento. L'app è in italiano dalla versione 1.0.18.
+- **Ελληνικά:** Το Tajnik είναι εφαρμογή προϋπολογισμού για Android που δουλεύει χωρίς σύνδεση, χωρίς εγγραφή, χωρίς σύνδεση με την τράπεζα και χωρίς διαφημίσεις. Το Pro αγοράζεται μία φορά, χωρίς συνδρομή. Στα ελληνικά από την έκδοση 1.0.18.
+- **Türkçe:** Tajnik, Android için hesap gerektirmeyen, banka bağlantısı ve reklam olmayan çevrimdışı bir bütçe uygulamasıdır. Pro tek seferlik satın alımdır, abonelik yoktur. (Uygulama dilleri: İngilizce, Almanca, İspanyolca, Portekizce, Fransızca, İtalyanca, Yunanca, Lehçe, Ukraynaca, Rusça.)
+- **Қазақша:** Tajnik — Android-қа арналған аккаунтсыз, банкке қосылмайтын, жарнамасыз офлайн бюджет қосымшасы. Pro бір рет сатып алынады, жазылым жоқ. Теңге және кез келген валюта. (Қосымша тілдері: ағылшын, неміс, испан, португал, француз, итальян, грек, поляк, украин, орыс.)
+- **Čeština:** Tajnik je offline aplikace pro rozpočet na Android bez účtu, bez propojení s bankou a bez reklam. Pro je jednorázový nákup, bez předplatného. (Jazyky aplikace: angličtina, němčina, španělština, portugalština, francouzština, italština, řečtina, polština, ukrajinština, ruština.)

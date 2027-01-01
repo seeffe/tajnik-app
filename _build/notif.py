@@ -1,6 +1,6 @@
 """The main feature, spending from bank notifications: the block under the hero and the opening texts of the home page.
 Facts to keep in step with the app: Pro, beta, off by default; mBank and PKO checked on many real notifications,
-PeoPay, Erste, Privat24 and NovaPay on a few, everything else not checked. Update `banks` when that changes.
+PeoPay, Erste, Privat24 and NovaPay on a few, everything else not checked (1.0.18 reads many banks of the US, Germany, Spain, Brazil, Italy from examples published online). Update `banks` when that changes.
 h1 / lead / desc / pill / why replace the texts of gen_home.py; German, Spanish and Brazilian pages keep their own h1
 until a bank from those countries is checked."""
 
@@ -15,12 +15,12 @@ NOTIF = {
  steps=[('You pay by card.', 'Your bank app shows its usual notification.'),
         ('Tajnik reads it on the phone.', 'It takes the amount and the shop and puts them in “Sort”. No bank login, nothing is sent anywhere.'),
         ('One tap and it’s recorded.', 'After 3 confirmations the same shop records itself. A declined payment is skipped, and the bank plus Google Wallet make one entry, not two.')],
- banks='Checked well so far: mBank and PKO, on many real notifications. Other banks may be read wrongly, and US banks are not tested yet. It is off until you switch it on, and a notification you swipe away before Tajnik reads it is lost.',
+ banks='Checked well so far: mBank and PKO, on many real notifications. Other banks may be read wrongly: US banks are read from examples published online, not checked on real notifications yet. It is off until you switch it on, and a notification you swipe away before Tajnik reads it is lost.',
  ask_h='Is your bank missing? Help me add it',
  ask='Banks don’t publish what their notifications look like, so I need real ones. Switch the feature on, pay as usual, and if something is read wrong, tap “Bank read wrong? Report” under that payment. It opens an email where Tajnik masks card digits, balance and names. Look it over before you send it and delete anything private that is left. A screenshot of the notification works too: cover the card number and names, and tell me the bank and country.',
  ask_btn='Send a bank notification', subject='Bank notification', more='How it works in detail',
  alt='A bank notification and the expense Tajnik made from it (the bank is made up)',
- faq_add=' Checked well with mBank and PKO so far; US banks are not tested yet.'),
+ faq_add=' Checked well with mBank and PKO so far; US banks are not checked on real notifications yet.'),
 'pl': dict(
  h1='Bank wysyła powiadomienie. <em>Tajnik zapisuje wydatek.</em>',
  lead='Tajnik to budżet domowy na Androida. Zamienia powiadomienia banku o płatnościach w gotowe wydatki, w telefonie i bez logowania do banku (Pro, beta). Możesz też wpisywać je sam, za darmo. Bez konta, bez reklam, bez subskrypcji.',
@@ -78,7 +78,7 @@ NOTIF = {
  steps=[('Du zahlst mit Karte.', 'Deine Banking-App zeigt ihre normale Benachrichtigung.'),
         ('Tajnik liest sie auf dem Handy.', 'Betrag und Laden landen unter „Sortieren“. Ohne Bank-Login, nichts wird gesendet.'),
         ('Ein Tipp und sie ist gebucht.', 'Nach 3 Bestätigungen wird derselbe Laden von selbst erfasst. Abgelehnte Zahlungen werden übersprungen.')],
- banks='Ehrlich gesagt: Gut geprüft sind bisher nur zwei polnische Banken, mBank und PKO. Deutsche Banken sind noch nicht geprüft, Betrag oder Laden können falsch gelesen werden. Die Funktion ist aus, bis du sie einschaltest. Eine Benachrichtigung, die du vorher wegwischst, ist verloren.',
+ banks='Ehrlich gesagt: Gut geprüft sind bisher nur zwei polnische Banken, mBank und PKO. Deutsche Banken liest Tajnik nach Beispielen aus dem Netz, an echten Benachrichtigungen ist das noch nicht geprüft: Betrag oder Laden können falsch gelesen werden. Die Funktion ist aus, bis du sie einschaltest. Eine Benachrichtigung, die du vorher wegwischst, ist verloren.',
  ask_h='Hilf mir, deine Bank hinzuzufügen',
  ask='Banken veröffentlichen nicht, wie ihre Benachrichtigungen aussehen, deshalb brauche ich echte. Schalte die Funktion ein, zahle wie immer, und wenn etwas falsch gelesen wird, tippe unter der Zahlung auf „Bank falsch gelesen? Melden“. Es öffnet sich eine E-Mail, in der Tajnik Kartenziffern, Kontostand und Namen verdeckt. Lies sie vor dem Senden durch und lösche, was noch privat ist. Ein Screenshot der Benachrichtigung geht auch: Kartennummer und Namen abdecken, Bank dazuschreiben.',
  ask_btn='Bankbenachrichtigung schicken', subject='Bankbenachrichtigung', more='Genauer erklärt (auf Englisch)',
@@ -92,7 +92,7 @@ NOTIF = {
  steps=[('Pagas con tarjeta.', 'La app de tu banco muestra su notificación de siempre.'),
         ('Tajnik la lee en el móvil.', 'Toma el importe y la tienda y los deja en «Revisar». Sin claves del banco, no se envía nada.'),
         ('Un toque y queda apuntado.', 'Tras 3 confirmaciones, la misma tienda se registra sola. Los pagos rechazados se omiten.')],
- banks='Con sinceridad: por ahora solo están bien comprobados dos bancos polacos, mBank y PKO. Los de España y Latinoamérica aún no, así que el importe o la tienda pueden leerse mal. La función está apagada hasta que la actives. Una notificación que borres antes de que Tajnik la lea se pierde.',
+ banks='Con sinceridad: por ahora solo están bien comprobados dos bancos polacos, mBank y PKO. Los de España los lee a partir de ejemplos publicados en internet, aún sin comprobar con notificaciones reales, y los de Latinoamérica apenas, así que el importe o la tienda pueden leerse mal. La función está apagada hasta que la actives. Una notificación que borres antes de que Tajnik la lea se pierde.',
  ask_h='Ayúdame a añadir tu banco',
  ask='Los bancos no publican cómo son sus notificaciones, así que necesito ejemplos reales. Activa la función, paga como siempre y, si algo se lee mal, toca «¿El banco se leyó mal? Informar» debajo de ese pago. Se abre un correo en el que Tajnik oculta los dígitos de la tarjeta, el saldo y los nombres. Revísalo antes de enviarlo y borra lo privado que quede. También vale una captura de la notificación: tapa el número de tarjeta y los nombres, y dime el banco y el país.',
  ask_btn='Enviar una notificación del banco', subject='Notificación del banco', more='Cómo funciona en detalle (en inglés)',
@@ -106,7 +106,7 @@ NOTIF = {
  steps=[('Você paga com o cartão.', 'O app do banco mostra a notificação de sempre.'),
         ('O Tajnik lê no celular.', 'Pega o valor e a loja e coloca em “Organizar”. Sem senha do banco, nada é enviado.'),
         ('Um toque e está lançado.', 'Depois de 3 confirmações, a mesma loja é lançada sozinha. Pagamentos recusados são ignorados.')],
- banks='Sendo honesto: por enquanto só dois bancos poloneses, mBank e PKO, estão bem testados. Bancos brasileiros ainda não, então o valor ou a loja podem ser lidos errado. A função fica desligada até você ativar. Uma notificação apagada antes de o Tajnik ler se perde.',
+ banks='Sendo honesto: por enquanto só dois bancos poloneses, mBank e PKO, estão bem testados. Os brasileiros ele lê com base em exemplos publicados na internet, ainda sem teste com notificações reais, então o valor ou a loja podem ser lidos errado. A função fica desligada até você ativar. Uma notificação apagada antes de o Tajnik ler se perde.',
  ask_h='Me ajude a incluir o seu banco',
  ask='Os bancos não publicam como são suas notificações, então preciso de exemplos reais. Ative a função, pague como sempre e, se algo for lido errado, toque em “O banco leu errado? Reportar” embaixo do pagamento. Abre um e-mail em que o Tajnik esconde os dígitos do cartão, o saldo e os nomes. Confira antes de enviar e apague o que ainda for pessoal. Um print da notificação também serve: cubra o número do cartão e os nomes e diga qual é o banco.',
  ask_btn='Enviar uma notificação do banco', subject='Notificação do banco', more='Como funciona em detalhes (em inglês)',
