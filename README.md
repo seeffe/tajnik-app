@@ -13,7 +13,7 @@
 | Expenses from bank notifications | The main feature (Pro, beta, off by default): payment notifications of your bank apps become expenses, on the phone, with no bank login. Checked well with mBank and PKO; US banks are read from published examples, not checked on real notifications yet |
 | Platform | Android 8.0 or later |
 | Price | Free; optional one-time Pro purchase in Google Play (first 7 days of Pro free) |
-| Bank linking | None, by design: no bank login. Manual entry, bank statement import (CSV or Excel), or optional Pro beta that turns payment notifications of your bank apps into drafts (on the phone only, off by default) |
+| Bank linking | None, by design: no bank login. Manual entry, bank statement import (CSV, Excel, QFX, QBO or OFX; Pro), or optional Pro beta that turns payment notifications of your bank apps into drafts (on the phone only, off by default) |
 | Data | Stored on the phone; the developer runs no server |
 | Budgets | Monthly per category, a month can start on any day; trip budget with the amount left per day (Free: 1 budget or current trip) |
 | Until payday | Days left and about how much you can spend a day, after goals and bills (free) |

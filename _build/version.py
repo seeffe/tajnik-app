@@ -1,6 +1,6 @@
 """The app version the site describes. On every release change VERSION and UPDATED, then rebuild (see README).
 A text about a version that is not out yet can wait behind `since('1.0.19')`: it is false until VERSION says so."""
-VERSION = '1.0.18'
+VERSION = '1.0.19'
 UPDATED = '2027-01-01'  # set to the day of publishing: the day the texts changed; also the date in sitemap.xml
 V = '12'  # bump when style.css or pictures change: makes browsers load the new ones
 RELEASED = {'move'}  # features already in Google Play that guides wait for: 'move' = moving from another app (app PR 34)
